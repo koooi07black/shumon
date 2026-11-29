@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff7a45">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="シューモン">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>シューモン｜就活モンスター</title>
+<style>
+:root{
+  --bg:#fff6ee; --card:#ffffff; --ink:#2a211d; --sub:#6b5e56; --line:#efdfd2;
+  --main:#ff7a45; --main2:#ffae42; --ok:#22b07d; --soft:#fff1e6;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;
+  font-family:-apple-system,"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;}
+body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+main{max-width:520px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 14px 20px}
+h2{font-size:17px;margin:0 0 12px;display:flex;align-items:center;gap:6px}
+.card{background:var(--card);border-radius:22px;padding:16px 18px;margin-bottom:14px;box-shadow:0 3px 0 var(--line),0 8px 20px rgba(180,120,80,.08);position:relative}
+.row{display:flex;align-items:center;gap:10px}
+.sp{flex:1;min-width:0}
+.small{font-size:13px;color:var(--sub);line-height:1.6}
+.bar{height:12px;border-radius:99px;background:#f1e2d6;overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--main),var(--main2));transition:width .5s}
+.bar.g>i{background:linear-gradient(90deg,#22b07d,#7fe0b4)}
+.bar.gold>i{background:linear-gradient(90deg,#ffb300,#ffe066)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.btn{background:var(--main);color:#fff;border-radius:14px;padding:12px 18px;font-weight:800;box-shadow:0 4px 0 #d9572a;font-size:15px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #d9572a}
+.btn.ghost{background:#f4e8de;color:var(--ink);box-shadow:0 4px 0 #e2d0c1}
+.btn.green{background:var(--ok);box-shadow:0 4px 0 #178a60}
+.btn.sm{padding:9px 14px;font-size:14px;border-radius:12px}
+.btn.wide{width:100%}
+input,select,textarea{font:inherit;color:inherit;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fffdfb;width:100%}
+textarea{resize:vertical;min-height:70px;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--main2)}
+.label{font-size:14px;font-weight:900;margin:14px 0 6px}
+
+/* ヘッダー */
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.title-badge{background:linear-gradient(135deg,var(--main),var(--main2));color:#fff;border-radius:12px;padding:5px 11px;font-size:13px;font-weight:800;white-space:nowrap}
+.streak{font-weight:900;font-size:16px;white-space:nowrap}
+.hbtn{font-size:20px;padding:2px}
+
+/* モンスター */
+.hero{display:flex;align-items:center;gap:6px;padding:10px 14px 10px 6px;overflow:hidden}
+.monwrap{width:140px;height:150px;flex:none;position:relative;display:flex;align-items:center;justify-content:center}
+.rays{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;
+  background:repeating-conic-gradient(rgba(255,255,255,.55) 0 9deg,transparent 9deg 18deg);
+  -webkit-mask-image:radial-gradient(circle,#000 18%,transparent 62%);mask-image:radial-gradient(circle,#000 18%,transparent 62%);
+  animation:spin 40s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mon{display:block;position:relative;animation:bob 2.6s ease-in-out infinite;overflow:visible}
+.mon.hop{animation:hop .6s ease-out,bob 2.6s ease-in-out .6s infinite}
+@keyframes bob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-7px) scale(1.02,.98)}}
+@keyframes hop{0%{transform:translateY(0)}30%{transform:translateY(-30px) scale(.94,1.07)}60%{transform:translateY(0) scale(1.07,.93)}100%{transform:none}}
+.mon .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.heroinfo{position:relative;z-index:1}
+.bubble{display:inline-block;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:16px;padding:6px 11px;font-size:13px;font-weight:800;position:relative;max-width:100%;margin-bottom:6px}
+.bubble:after{content:"";position:absolute;left:-10px;top:50%;margin-top:-7px;border:7px solid transparent;border-right-color:var(--ink);border-left:0}
+.monname{font-size:19px;font-weight:900;line-height:1.25}
+.lv{display:inline-block;background:var(--ink);color:#fff;border-radius:8px;padding:2px 8px;font-size:12px;margin-left:6px;vertical-align:2px}
+.shiny{color:#d4a300;font-size:14px}
+.hchips{display:flex;gap:6px;margin-top:8px}
+.hchip{background:rgba(255,255,255,.88);color:var(--ink);border:2px solid rgba(0,0,0,.08);border-radius:12px;padding:5px 9px;font-size:13px;font-weight:900;box-shadow:0 2px 0 rgba(0,0,0,.1)}
+.hchip.ready{background:#ffd84a;animation:wob 1.2s infinite}
+.sky.night{color:#fff}.sky.night .small{color:#e3e5ff}.sky.night .lv{background:#fff;color:var(--ink)}
+.sky.night .bar{background:rgba(255,255,255,.25)}
+.sky.night .rays{background:repeating-conic-gradient(rgba(255,255,255,.12) 0 9deg,transparent 9deg 18deg)}
+.stars{position:absolute;top:8px;left:0;right:0;color:#fff7c2;letter-spacing:16px;font-size:14px;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35}}
+
+/* たまご */
+.egg{display:block;margin:0 auto}
+.egg.ready{animation:wob 1.2s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(2deg)}}
+
+/* 今日カード（継続） */
+.tbig{font-size:28px;font-weight:900;line-height:1}
+.tbig small{font-size:14px;margin-left:2px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:10px;text-align:center}
+.wd{font-size:11px;color:var(--sub);font-weight:800}
+.wc{width:32px;height:32px;margin:2px auto 0;border-radius:50%;background:#f1e2d6;display:grid;place-items:center;font-size:15px}
+.wc.on{background:linear-gradient(135deg,#ff7a45,#ffb347);box-shadow:0 3px 0 #d9572a}
+.wc.gold{background:linear-gradient(135deg,#ffd84a,#ffae00);box-shadow:0 3px 0 #d98b1c}
+.wc.today{outline:3px dashed var(--main);outline-offset:2px}
+.boxbtn{background:linear-gradient(135deg,#ffe066,#ffb347);color:#6a3b00;font-weight:900;border-radius:14px;padding:9px 12px;box-shadow:0 4px 0 #d98b1c;animation:glow 1.1s ease-in-out infinite;white-space:nowrap}
+@keyframes glow{50%{transform:scale(1.06)}}
+
+/* ピックアップ */
+.pk{font-size:12px;font-weight:900;color:#fff;background:linear-gradient(135deg,#ff4d6d,#ff9a3d);border-radius:9px;padding:3px 9px}
+.mbtn{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:9px 10px;border-radius:18px;background:var(--bg);border:2px solid var(--sh);box-shadow:0 5px 0 var(--sh);margin-top:10px;transition:transform .08s,box-shadow .08s}
+.mbtn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--sh)}
+.mbtn .ic{width:42px;height:42px;border-radius:14px;background:var(--col);display:grid;place-items:center;font-size:21px;flex:none;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18);color:#fff;font-weight:900}
+.mbtn .lb{flex:1;min-width:0;font-weight:900;font-size:15px;line-height:1.3}
+.mbtn .lb small{display:block;color:var(--col);font-size:13px;font-weight:900;margin-top:2px}
+.mbtn .lb s{color:var(--sub);font-weight:700;margin-right:4px}
+.mbtn .go{background:var(--col);color:#fff;font-weight:900;font-size:15px;border-radius:13px;padding:10px 13px;white-space:nowrap;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2);animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,78%,100%{transform:none}84%{transform:scale(1.1) rotate(-3deg)}90%{transform:scale(1.05) rotate(2deg)}}
+.mbtn.done{background:#f3f3f1;border-color:#e3e3df;box-shadow:0 2px 0 #e3e3df}
+.mbtn.done .ic{background:#22b07d;font-size:24px}
+.mbtn.done .lb{color:#9b958f}
+.mbtn.done .lb small{color:#9b958f;font-weight:700}
+.stamp{border:3px solid #e5484d;color:#e5484d;font-weight:900;font-size:13px;padding:3px 7px;border-radius:9px;transform:rotate(-12deg);display:inline-block;animation:stampin .45s cubic-bezier(.2,1.8,.4,1);white-space:nowrap}
+@keyframes stampin{from{transform:scale(2.6) rotate(-12deg);opacity:0}}
+.addbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;border-radius:18px;font-size:16px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--main),var(--main2));box-shadow:0 5px 0 #d9572a;margin-bottom:8px}
+.addbtn span{font-size:22px;line-height:1}
+.addbtn:active{transform:translateY(4px);box-shadow:0 1px 0 #d9572a}
+
+/* ミッション一覧パネル */
+#sheet{position:fixed;inset:0;background:rgba(40,25,20,.45);z-index:40;display:none;align-items:flex-end}
+#sheet.show{display:flex}
+#sheet .sb{background:#fff;border-radius:24px 24px 0 0;width:100%;max-width:520px;margin:0 auto;max-height:88vh;overflow:auto;padding:10px 16px calc(20px + env(safe-area-inset-bottom));animation:slideup .25s ease-out}
+@keyframes slideup{from{transform:translateY(100%)}}
+.grip{width:44px;height:5px;border-radius:3px;background:#ddd;margin:0 auto 12px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin:0 -4px 10px;padding-left:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;background:#f4e8de;border-radius:99px;padding:8px 13px;font-size:14px;font-weight:800}
+.chip.on{background:var(--ink);color:#fff}
+.tasks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tbtn{position:relative;text-align:left;padding:12px 11px 11px;border-radius:16px;background:var(--bg);border:2px solid var(--sh);box-shadow:0 5px 0 var(--sh);min-height:86px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .08s,box-shadow .08s}
+.tbtn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--sh)}
+.tbtn b{font-size:15px;line-height:1.35}
+.tbtn .pill{align-self:flex-start;margin-top:8px;background:var(--col);color:#fff;font-size:13px;font-weight:900;border-radius:9px;padding:3px 9px}
+.tbtn .tag{position:absolute;top:6px;right:8px;font-size:11px;font-weight:900;color:var(--ok)}
+.tbtn .tag.pk2{color:#ff4d6d}
+.tbtn .x{position:absolute;top:2px;right:4px;font-size:14px;color:var(--sub);padding:4px}
+details summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--sub);list-style:none}
+details summary::-webkit-details-marker{display:none}
+.form{display:grid;gap:8px;margin-top:10px}
+.form .r2{display:grid;grid-template-columns:1fr 90px;gap:8px}
+
+/* カレンダー */
+.calhd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.calhd b{font-size:18px}
+.calnav{width:40px;height:40px;border-radius:12px;background:#f4e8de;font-size:18px;font-weight:900}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal .h{text-align:center;font-size:12px;font-weight:900;color:var(--sub);padding-bottom:2px}
+.cday{aspect-ratio:1;border-radius:12px;background:#f6ede5;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:14px;line-height:1.1;transition:transform .1s}
+.cday i{font-style:normal;font-size:10px;font-weight:900;margin-top:1px}
+.cday.l1{background:#ffe3d3}.cday.l2{background:#ffc3a3}.cday.l3{background:#ff9a6b;color:#fff}.cday.l4{background:linear-gradient(135deg,#ffd84a,#ff9a3d);color:#5a2d00}
+.cday.today{box-shadow:inset 0 0 0 3px var(--ink)}
+.cday.sel{transform:scale(1.1);box-shadow:0 0 0 3px var(--main);position:relative;z-index:1}
+.cday.blank{background:none}
+.legend{display:flex;align-items:center;gap:4px;justify-content:flex-end;margin-top:10px;font-size:12px;color:var(--sub);font-weight:700}
+.legend span{width:16px;height:16px;border-radius:5px;display:inline-block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats div{background:var(--soft);border-radius:14px;padding:10px 4px}
+.stats b{display:block;font-size:22px}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:flex;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:center}
+.log li .xp{margin-left:auto;color:var(--main);font-weight:900;white-space:nowrap}
+.log li button{color:#b5a69b;padding:0 4px;font-size:14px}
+
+/* 面接ノート */
+.seg{display:flex;background:#f1e5da;border-radius:14px;padding:4px;margin-bottom:14px}
+.seg button{flex:1;padding:10px 4px;border-radius:11px;font-weight:900;font-size:14px;color:var(--sub)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 0 var(--line)}
+.mind{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:2px dashed var(--line);font-size:15px;font-weight:800;line-height:1.4}
+.mind:first-of-type{border-top:0}
+.mind .no{width:26px;height:26px;border-radius:8px;background:var(--soft);color:var(--main);display:grid;place-items:center;font-size:13px;flex:none}
+.mind button{color:#b5a69b;padding:4px}
+.ckrow{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:13px;border-radius:14px;background:var(--soft);margin-top:8px;font-weight:800;font-size:15px;border:2px solid transparent}
+.ckrow .chk{width:28px;height:28px;border-radius:9px;border:3px solid #dcc8b8;display:grid;place-items:center;flex:none;font-weight:900;color:#fff;background:#fff}
+.ckrow.on{background:#e6f8ef;color:#7a8a80}
+.ckrow.on .chk{background:var(--ok);border-color:var(--ok)}
+.fb{border:2px solid var(--line);border-radius:16px;padding:12px 13px;margin-top:10px}
+.fb summary{color:var(--ink)}
+.fb .k{font-size:13px;font-weight:900;color:var(--main);margin-top:10px}
+.fb .v{font-size:14px;white-space:pre-wrap;line-height:1.6}
+.starsin{display:flex;gap:4px}
+.starsin button{font-size:30px;filter:grayscale(1);opacity:.3;padding:0 2px}
+.starsin button.on{filter:none;opacity:1}
+.qrow{display:flex;gap:8px;padding:8px 0;border-top:1px dashed var(--line);font-size:14px;font-weight:700}
+.qrow:first-of-type{border-top:0}
+.qrow b{color:var(--main);white-space:nowrap}
+
+/* 木・会社 */
+.here{animation:bob 2.6s ease-in-out infinite}
+.co{border:2px solid var(--line);border-radius:16px;padding:13px;margin-top:10px}
+.co.end{opacity:.55}
+.co.win{border-color:#f2c94c;background:#fffaf0}
+.stagetag{font-size:13px;font-weight:800;background:var(--soft);color:var(--main);border-radius:8px;padding:3px 9px;white-space:nowrap}
+
+/* ずかん */
+.dex{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dexcell{background:var(--soft);border-radius:14px;padding:6px 2px 9px;text-align:center;font-size:12px;font-weight:800}
+.dexcell.no svg{filter:brightness(0);opacity:.12}
+.dexcell.no{color:#b9a89c}
+.mine{display:flex;align-items:center;gap:10px;border-top:2px dashed var(--line);padding:10px 0}
+.mine.act{background:var(--soft);border-radius:14px;padding:10px;border-top-color:transparent}
+.acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.accb{background:var(--soft);border-radius:14px;padding:9px 11px;font-size:14px;font-weight:800;border:2px solid transparent}
+.accb.on{border-color:var(--main);background:#fff}
+.accb.no{opacity:.4}
+
+/* ナビ */
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:10}
+nav .in{display:flex;max-width:520px;width:100%}
+nav button{flex:1;padding:5px 0;font-size:11px;font-weight:800;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:2px;position:relative;white-space:nowrap}
+nav button span{font-size:22px;filter:grayscale(1);opacity:.55}
+nav button.on{color:var(--main)}
+nav button.on span{filter:none;opacity:1}
+nav .badge{position:absolute;top:1px;left:50%;margin-left:9px;background:#ff4d4d;color:#fff;border-radius:99px;font-size:11px;padding:0 6px;font-style:normal}
+
+/* 演出 */
+#modal{position:fixed;inset:0;background:rgba(40,25,20,.5);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+#modal.show{display:flex}
+#modal .box{background:#fff;border-radius:26px;padding:22px 18px;max-width:400px;width:100%;text-align:center;animation:pop .35s cubic-bezier(.2,1.6,.4,1);max-height:88vh;overflow:auto}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+#modal h3{margin:4px 0 6px;font-size:22px}
+#modal p{margin:6px 0 16px;color:var(--sub);font-size:15px;line-height:1.7}
+.flash{animation:flash 1.2s ease-out}
+@keyframes flash{0%{filter:brightness(4) saturate(0)}100%{filter:none}}
+.boxanim{animation:shake .2s infinite;display:inline-block;font-size:96px}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-150%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:14px;font-weight:800;font-size:15px;z-index:60;transition:transform .35s;max-width:90%;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+#snack{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#2a211d;color:#fff;border-radius:16px;padding:9px 9px 9px 16px;display:flex;align-items:center;gap:10px;z-index:65;transition:.25s;width:calc(100% - 28px);max-width:490px;font-weight:800;font-size:14px}
+#snack.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+#snack span{flex:1;min-width:0}
+#snack button{background:#fff;color:var(--ink);border-radius:11px;padding:9px 13px;font-weight:900;white-space:nowrap;font-size:14px}
+.float{position:fixed;font-weight:900;color:var(--main);font-size:22px;pointer-events:none;z-index:70;animation:up 1s ease-out forwards;text-shadow:0 2px 0 #fff}
+@keyframes up{to{transform:translateY(-60px);opacity:0}}
+.burst{position:fixed;pointer-events:none;z-index:70;font-size:19px;animation:burst .8s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) scale(.6);opacity:0}}
+.conf{position:fixed;top:-12px;width:10px;height:14px;z-index:80;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.empty{text-align:center;color:var(--sub);font-size:15px;padding:14px 0;line-height:1.7}
+/* 実績 */
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bdg{background:var(--soft);border-radius:14px;padding:10px 4px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bdg .bi{font-size:32px;line-height:1.1}
+.bdg b{font-size:12px;line-height:1.3}
+.bdg span{font-size:10px;color:var(--sub);line-height:1.3}
+.bdg i{font-style:normal;font-size:10px;font-weight:900;color:var(--main)}
+.bdg.no{opacity:.45;filter:grayscale(1)}
+/* 遠征 */
+.expscene{position:relative;height:130px;margin-top:10px;border-radius:16px;overflow:hidden;background:linear-gradient(#cfeaff 0 68%,#bfe3a8 68%)}
+.expscene .walker{position:absolute;bottom:4px;transition:left 1s}
+.expscene .dest{position:absolute;right:12px;bottom:16px;font-size:46px}
+.seg button{font-size:13px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav><div class="in" id="nav"></div></nav>
+<div id="modal"><div class="box" id="mbox"></div></div>
+<div id="toast"></div>
+<div id="sheet"><div class="sb" id="sbox"></div></div>
+<div id="snack"></div>
+
+<script>
+/* ========= データ ========= */
+const KEY='shumon_v1';
+const CATS={
+  jibun:{name:'自己分析',icon:'🪞',col:'#8b5cf6',bg:'#f4efff',sh:'#d9ccff'},
+  kigyo:{name:'企業研究',icon:'🔍',col:'#2f7cf6',bg:'#ebf3ff',sh:'#c3dbff'},
+  es:{name:'ES・書類',icon:'✏️',col:'#ee4137',bg:'#fff0ee',sh:'#ffc9c4'},
+  mensetsu:{name:'面接',icon:'🎤',col:'#ea8300',bg:'#fff5e5',sh:'#ffd9a3'},
+  event:{name:'説明会・インターン',icon:'🏢',col:'#12a46c',bg:'#e9faf2',sh:'#b5ebd5'},
+  test:{name:'Webテスト',icon:'🧮',col:'#0a9fc3',bg:'#e7f8fd',sh:'#b0e8f5'},
+  rest:{name:'休む',icon:'🌙',col:'#6c63d9',bg:'#f0effe',sh:'#cfcbf7'},
+};
+const TASKS=[
+  {id:'j5',cat:'jibun',name:'今日の就活を1行ふり返った',xp:10},
+  {id:'j1',cat:'jibun',name:'自分史を少し書いた',xp:15},
+  {id:'j2',cat:'jibun',name:'強み・弱みを書き出した',xp:15},
+  {id:'j3',cat:'jibun',name:'ガクチカを整理した',xp:20},
+  {id:'j6',cat:'jibun',name:'就活の軸を見直した',xp:15},
+  {id:'j7',cat:'jibun',name:'友達に自分の長所を聞いた',xp:15},
+  {id:'j8',cat:'jibun',name:'モチベーショングラフを書いた',xp:20},
+  {id:'j4',cat:'jibun',name:'診断ツールをやった',xp:10},
+  {id:'v5',cat:'kigyo',name:'就活メール・マイページを確認した',xp:5},
+  {id:'k1',cat:'kigyo',name:'企業HPを1社読んだ',xp:10},
+  {id:'k2',cat:'kigyo',name:'業界ニュースを1つ読んだ',xp:10},
+  {id:'k5',cat:'kigyo',name:'気になる会社を1社探した',xp:15},
+  {id:'k6',cat:'kigyo',name:'求める人物像を調べた',xp:15},
+  {id:'k3',cat:'kigyo',name:'口コミ・IRを調べた',xp:15},
+  {id:'k7',cat:'kigyo',name:'競合他社と比べてみた',xp:20},
+  {id:'k4',cat:'kigyo',name:'OB・OG訪問した',xp:40},
+  {id:'e1',cat:'es',name:'ESを1問書いた',xp:20},
+  {id:'e5',cat:'es',name:'志望動機を書いた・直した',xp:20},
+  {id:'e6',cat:'es',name:'自己PRを300字にまとめた',xp:20},
+  {id:'e7',cat:'es',name:'ESを声に出して読み直した',xp:10},
+  {id:'e3',cat:'es',name:'ESを添削してもらった',xp:25},
+  {id:'e8',cat:'es',name:'履歴書を書いた',xp:20},
+  {id:'e4',cat:'es',name:'証明写真を撮った',xp:20},
+  {id:'e2',cat:'es',name:'ESを提出した',xp:40},
+  {id:'m1',cat:'mensetsu',name:'面接練習した',xp:25},
+  {id:'m6',cat:'mensetsu',name:'1分自己紹介を練習した',xp:15},
+  {id:'m7',cat:'mensetsu',name:'想定質問に3つ答えてみた',xp:20},
+  {id:'m3',cat:'mensetsu',name:'逆質問を3つ考えた',xp:15},
+  {id:'m8',cat:'mensetsu',name:'録画して話し方を見直した',xp:25},
+  {id:'m9',cat:'mensetsu',name:'模擬面接を受けた',xp:35},
+  {id:'m10',cat:'mensetsu',name:'GDの練習をした',xp:25},
+  {id:'m5',cat:'mensetsu',name:'面接前に意識リストを見返した',xp:10},
+  {id:'m2',cat:'mensetsu',name:'面接を受けた',xp:50},
+  {id:'m4',cat:'mensetsu',name:'面接をふり返った',xp:25},
+  {id:'v6',cat:'event',name:'オンライン説明会を見た',xp:20},
+  {id:'v1',cat:'event',name:'説明会に参加した',xp:25},
+  {id:'v7',cat:'event',name:'社員座談会に参加した',xp:30},
+  {id:'v3',cat:'event',name:'1社エントリーした',xp:15},
+  {id:'v8',cat:'event',name:'就活サイト・スカウトに登録した',xp:10},
+  {id:'v4',cat:'event',name:'就活イベントに行った',xp:30},
+  {id:'v2',cat:'event',name:'インターンに参加した',xp:50},
+  {id:'t1',cat:'test',name:'SPIを1セット解いた',xp:15},
+  {id:'t5',cat:'test',name:'計算問題を10問解いた',xp:10},
+  {id:'t6',cat:'test',name:'言語問題を10問解いた',xp:10},
+  {id:'t3',cat:'test',name:'苦手分野を10分復習した',xp:15},
+  {id:'t7',cat:'test',name:'玉手箱・TG-WEB対策をした',xp:15},
+  {id:'t8',cat:'test',name:'性格検査の練習をした',xp:10},
+  {id:'t2',cat:'test',name:'Webテストを受けた',xp:30},
+  {id:'r1',cat:'rest',name:'しっかり寝た',xp:5},
+  {id:'r2',cat:'rest',name:'気分転換した',xp:5},
+  {id:'r4',cat:'rest',name:'散歩した',xp:5},
+  {id:'r5',cat:'rest',name:'好きなものを食べた',xp:5},
+  {id:'r6',cat:'rest',name:'就活を考えない時間をつくった',xp:5},
+  {id:'r3',cat:'rest',name:'誰かに話を聞いてもらった',xp:10},
+];
+// 今日のピックアップ候補（いつでもできて、ちゃんと力になるもの）
+const PICK_POOL=['j1','j2','j3','j6','j8','k1','k2','k5','k6','k3','k7','e1','e5','e6','e7','m1','m6','m7','m3','m8','v6','t1','t5','t6','t3','t7'];
+const DAY_GOAL=100;
+const STREAK_GIFTS=[3,7,14,21,30,50,100];
+const STAGES=['気になる','エントリー','ES提出','Webテスト','一次面接','二次面接','最終面接','内定'];
+const STAGE_CAT=[null,'event','es','test','mensetsu','mensetsu','mensetsu',null];
+const DEFAULT_MIND=['結論から話す','1つの回答は1分以内にまとめる','笑顔とアイコンタクト','語尾まではっきり話す','その会社の理念・事業を1つ言える','逆質問を2つ以上用意しておく','うなずきながら最後まで聞く','入室〜着席のマナー'];
+const SPECIES={
+  mirarin:{cat:'jibun',kind:'fox',names:['ミラリン','ミラフォクス','クリスタリナ'],c:'#a78bfa',l:'#e2d8ff',d:'#6a4bd6',b:'#f4efff',a:'#ff6fb5',desc:'自己分析で育つキツネ。進化するとしっぽが増えて、胸の宝石が光りだす。'},
+  shirabe:{cat:'kigyo',kind:'owl',names:['シラベコ','シラベール','ケンキュウル'],c:'#4fa3ff',l:'#c4e2ff',d:'#2a64cc',b:'#eaf5ff',a:'#ffb020',desc:'企業研究で育つフクロウ。どんな会社の本音も見抜く目を持つ。'},
+  pendora:{cat:'es',kind:'dragon',names:['ペンドラ','ペンドラゴ','ショルイドラゴン'],c:'#ff5f57',l:'#ffb7ae',d:'#c42f37',b:'#ffe7a0',a:'#ffcf33',desc:'ESを書くたびに強くなるドラゴン。最後はしっぽに炎がともる。'},
+  hanasuke:{cat:'mensetsu',kind:'lion',names:['ハナスケ','トークレオ','メンセツオー'],c:'#ffc147',l:'#ffe7a8',d:'#e08a12',b:'#fff6dc',a:'#ff6a3d',desc:'面接で育つライオン。たてがみが大きいほど、言葉に力が宿る。'},
+  ashidori:{cat:'event',kind:'bird',names:['アシドリ','セツメイバード','インターフェニクス'],c:'#2fd394',l:'#aef3d6',d:'#119c68',b:'#ebfff6',a:'#ffb020',desc:'説明会やインターンに飛んでいく行動派。翼はどんどん大きくなる。'},
+  keisan:{cat:'test',kind:'bot',names:['ケイサンボ','ボルトカルク','ソロバンダー'],c:'#2fcdf0',l:'#bff4ff',d:'#138db5',b:'#e8fbff',a:'#ffe14d',desc:'Webテストで育つロボ。頭のイナズマで答えを受信する。'},
+  nemurin:{cat:'rest',kind:'bunny',names:['ネムリン','スヤラビ','ユメリーナ'],c:'#b3a8ff',l:'#ebe7ff',d:'#7464e0',b:'#ffffff',a:'#ffd84d',desc:'ちゃんと休むと育つウサギ。休むのも就活のうち。'},
+  yofukashi:{cat:null,kind:'bat',hidden:true,names:['ヨフカシー','ミッドナイトン','ヨルノオウ'],c:'#6b5bd6',l:'#b9aefc',d:'#3b2f99',b:'#e9e5ff',a:'#ffd84d',desc:'夜おそくまでがんばる人のもとに現れるコウモリ。でも寝るのも大事だよ。',hint:'🌙 夜22時以降に5回記録すると…'},
+  asaneko:{cat:null,kind:'cat',hidden:true,names:['アサネコ','モーニャン','ヒノデノミコ'],c:'#ffb347',l:'#ffe3b0',d:'#e07b00',b:'#fff6e6',a:'#ff6f91',desc:'朝が早い人が大好きなネコ。おひさまの力で育つ。',hint:'🌅 朝4〜8時に5回記録すると…'},
+  homura:{cat:null,kind:'spirit',hidden:true,names:['ホムラ','ホムラビ','フレアロード'],c:'#ff6b3d',l:'#ffc2a3',d:'#d6331b',b:'#fff0e6',a:'#ffd84d',desc:'続ける心に宿る炎の精。14日続けた人だけが出会える。',hint:'🔥 14日連続で記録すると…'},
+  naiteio:{cat:null,kind:'king',legend:true,names:['ナイテイオー','ナイテイオー','ナイテイオー'],c:'#ffd84a',l:'#fff6c4',d:'#e09b00',b:'#fffbe6',a:'#ff4d6d',desc:'内定をつかんだ人のところにだけ現れる、伝説の王。'},
+};
+const ACC={
+  ribbon:{name:'リボン',icon:'🎀'},tie:{name:'ネクタイ',icon:'👔'},beret:{name:'ベレー帽',icon:'🎨'},shades:{name:'サングラス',icon:'🕶️'},
+  flowers:{name:'花かんむり',icon:'🌼'},phones:{name:'ヘッドホン',icon:'🎧'},crownS:{name:'ミニ王冠',icon:'👑'},starpin:{name:'星のピン',icon:'⭐'},
+  scarf:{name:'マフラー',icon:'🧣'},straw:{name:'麦わら帽子',icon:'👒'},roundg:{name:'まるメガネ',icon:'👓'},
+};
+const TITLES=[[0,'就活ひよこ'],[100,'就活みならい'],[300,'エントリー戦士'],[600,'ES職人'],[1000,'面接の達人'],[1600,'内定ハンター'],[2500,'就活レジェンド']];
+const PRAISE=['えらい！','その調子！','ちゃんと進んでるよ','1つできたら100点','きみ、すごいじゃん','いいね、強くなった','今日のきみは昨日より強い','コツコツが最強'];
+const IDLE=['今日は何からやる？','ピックアップは2倍だよ！','5分だけやってみない？','小さいことからでOK'];
+const PET=['えへへ','くすぐったい〜','もっとなでて','きみの手、あったかい','ふふっ','がんばってるの知ってるよ'];
+
+/* ========= 状態 ========= */
+function fresh(){return{v:1,total:0,mons:[],active:null,egg:{p:0,need:1,counts:{}},eggCycle:0,cos:[],log:[],days:{},custom:[],seen:{},nextId:1,mis:null,items:{},pets:{day:null,n:0},mute:false,mind:null,fbs:[],cnt:null,badges:{},exp:null,weekShown:null}}
+let S;
+try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=fresh()}
+if(!S.mind)S.mind=DEFAULT_MIND.map((t,i)=>({id:'d'+i,text:t}));
+function rebuildDays(){if(S.daysBuilt)return;S.days={};for(const e of S.log){const d=S.days[e.day]||(S.days[e.day]={xp:0,n:0});d.xp+=e.xp;if(e.type!=='bonus'&&e.type!=='reward')d.n++}S.daysBuilt=true}
+rebuildDays();
+function cntKey(e){return e.tid||(e.type==='co'?{2:'e2',4:'m2',5:'m2',6:'m2'}[e.prevStage+1]:null)}
+function cntAdd(e,s){
+  if(e.type==='bonus'||e.type==='reward')return;
+  const C=S.cnt,k=cntKey(e);if(k)C.t[k]=(C.t[k]||0)+s;if(e.cat)C.c[e.cat]=(C.c[e.cat]||0)+s;
+  const h=new Date(e.t).getHours();if(h>=4&&h<8)C.morning+=s;if(h>=22||h<4)C.night+=s;
+}
+function rebuildCnt(){if(S.cnt)return;S.cnt={t:{},c:{},morning:0,night:0};for(const e of S.log)cntAdd(e,1)}
+rebuildCnt();
+if(!S.badges)S.badges={};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('保存できませんでした')}}
+if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(()=>{})}
+
+let tab='home',curCat='kigyo',hopNext=false,say=null,gid=0,sheetMode=null,noteTab='mind',calSel=null,calY,calM;
+
+/* ========= ユーティリティ ========= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+function dayDiff(a,b){return Math.round((new Date(b+'T00:00')-new Date(a+'T00:00'))/864e5)}
+function addDays(k,n){const d=new Date(k+'T00:00');d.setDate(d.getDate()+n);return ymd(d)}
+function rng(seed){return()=>{seed=(seed*16807)%2147483647;return seed/2147483647}}
+const need=lv=>15+lv*10;
+function lvInfo(xp){let lv=1,r=xp;while(lv<50&&r>=need(lv)){r-=need(lv);lv++}return{lv,rest:r,need:need(lv)}}
+function stageOf(m){if(SPECIES[m.sp].legend)return 2;const l=lvInfo(m.xp).lv;return l>=12?2:l>=5?1:0}
+function monName(m){return m.nick||SPECIES[m.sp].names[stageOf(m)]}
+function activeMon(){return S.mons.find(m=>m.id===S.active)||null}
+function titleOf(xp){let t=TITLES[0][1];for(const[a,n]of TITLES)if(xp>=a)t=n;return t}
+function nextTitle(xp){return TITLES.find(([a])=>a>xp)}
+const isAction=e=>e.type!=='bonus'&&e.type!=='reward';
+function todayActs(){const t=today();return S.log.filter(e=>e.day===t&&isAction(e))}
+function todayCount(){return todayActs().length}
+function todayXp(){const d=S.days[today()];return d?d.xp:0}
+function eggReady(){return S.egg.p>=S.egg.need}
+function allTasks(){return TASKS.concat(S.custom)}
+function markSeen(sp,st){S.seen[sp]=Math.max(S.seen[sp]??-1,st)}
+function streakInfo(){
+  const on=k=>S.days[k]&&S.days[k].n>0;
+  const t=today(),doneToday=on(t);let cur=0,k=doneToday?t:addDays(t,-1);
+  while(on(k)){cur++;k=addDays(k,-1)}
+  const keys=Object.keys(S.days).filter(on).sort();let best=0,run=0,prev=null;
+  for(const s of keys){run=prev&&dayDiff(prev,s)===1?run+1:1;best=Math.max(best,run);prev=s}
+  return{cur,best:Math.max(best,cur),doneToday,total:keys.length};
+}
+
+// 通知は順番に1つずつ出す
+let tq=[],tBusy=false;
+function toast(msg){tq.push(msg);if(!tBusy)nextToast()}
+function nextToast(){const m=tq.shift();if(m==null){tBusy=false;return}tBusy=true;const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>{t.classList.remove('show');setTimeout(nextToast,320)},2000)}
+function floatAt(el,text){const r=el.getBoundingClientRect();const f=document.createElement('div');f.className='float';f.textContent=text;f.style.left=(r.left+r.width/2-24)+'px';f.style.top=(r.top)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1000)}
+function burst(el,ch,n=6){const r=el.getBoundingClientRect();for(let i=0;i<n;i++){const b=document.createElement('div');b.className='burst';b.textContent=ch;b.style.left=(r.left+r.width/2-9)+'px';b.style.top=(r.top+r.height/2-9)+'px';const a=Math.PI*2*i/n+Math.random()*.6;b.style.setProperty('--dx',(Math.cos(a)*65).toFixed(0)+'px');b.style.setProperty('--dy',(Math.sin(a)*65-20).toFixed(0)+'px');document.body.appendChild(b);setTimeout(()=>b.remove(),800)}}
+function confetti(n=60){const cs=['#ff7a45','#ffd84a','#2fd394','#4fa3ff','#ff6fb5','#a78bfa'];for(let i=0;i<n;i++){const c=document.createElement('div');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=pick(cs);c.style.animationDuration=(1.6+Math.random()*1.6)+'s';c.style.animationDelay=(Math.random()*.4)+'s';c.style.borderRadius=Math.random()<.5?'50%':'2px';document.body.appendChild(c);setTimeout(()=>c.remove(),3600)}}
+function modal(html){$('#mbox').innerHTML=html;$('#modal').classList.add('show')}
+function closeModal(){$('#modal').classList.remove('show')}
+// ブラウザの確認ダイアログはアプリ内表示で動かないことがあるので、自前の確認画面を使う
+let pendingYes=null,snackUndo=null;
+function ask(msg,yes,okLabel='消す'){
+  pendingYes=yes;
+  modal(`<h3 style="font-size:18px;line-height:1.5">${esc(msg)}</h3><div class="row" style="margin-top:18px"><button class="btn ghost sp" data-act="close">やめる</button><button class="btn sp" data-act="askYes">${esc(okLabel)}</button></div>`);
+}
+function snackFn(text,undoFn){
+  snackUndo=undoFn;const s=$('#snack');s.innerHTML=`<span>${esc(text)}</span><button data-act="snackUndo">↩ 元に戻す</button>`;
+  s.classList.add('show');clearTimeout(s._h);s._h=setTimeout(()=>s.classList.remove('show'),6000);
+}
+function snack(text,eid){
+  const s=$('#snack');s.innerHTML=`<span>${esc(text)}</span><button data-act="undoId" data-id="${eid}">↩ 取り消す</button>`;
+  s.classList.add('show');clearTimeout(s._h);s._h=setTimeout(()=>s.classList.remove('show'),6000);
+}
+
+/* ========= 効果音 ========= */
+let AC;
+function snd(type){
+  if(S.mute)return;
+  try{
+    AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+    const N={pop:[[660,.05],[990,.07]],pet:[[880,.05],[1175,.07]],up:[[523,.08],[659,.08],[784,.08],[1046,.18]],coin:[[988,.07],[1319,.22]],box:[[392,.07],[523,.07],[659,.07],[784,.07],[1046,.35]],stamp:[[330,.05],[660,.12]]}[type];
+    let t=AC.currentTime;
+    for(const[f,d]of N){const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+d+.06);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.08);t+=d}
+  }catch(e){}
+}
+
+/* ========= 時間帯 ========= */
+function tod(){const h=new Date().getHours();return h<5?'night':h<10?'morning':h<16?'day':h<19?'evening':'night'}
+const SKY={morning:'linear-gradient(#ffe2a8,#fff6e6 80%)',day:'linear-gradient(#bfe4ff,#eff8ff 80%)',evening:'linear-gradient(#ffb48a,#ffe9dc 80%)',night:'linear-gradient(#262b5c,#4a4f93)'};
+const GREET={morning:['おはよう！今日もゆるっといこ','朝の1つは効くよ〜','おはよ。ピックアップ見て！'],day:['こんにちは！何からやる？','お昼ごはん食べた？','ピックアップは2倍だよ'],evening:['夕方だね。あと1つだけやる？','今日もおつかれさま','夕焼けきれいだね'],night:['夜までおつかれさま','寝るのも就活のうちだよ','ゆっくりしてね、えらかった']};
+
+/* ========= 絵 ========= */
+function star(x,y,r,col,stroke){const p=[];for(let i=0;i<8;i++){const a=Math.PI/4*i-Math.PI/2,rr=i%2?r*.4:r;p.push((x+Math.cos(a)*rr).toFixed(1)+' '+(y+Math.sin(a)*rr).toFixed(1))}return`<path d="M${p.join(' L')}Z" fill="${col}"${stroke?` stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round"`:''}/>`}
+function flowerSVG(x,y,s=1){let p='';for(let i=0;i<5;i++){const a=i*Math.PI*2/5;p+=`<circle cx="${(x+Math.cos(a)*4*s).toFixed(1)}" cy="${(y+Math.sin(a)*4*s).toFixed(1)}" r="${3.6*s}" fill="#ffb3c7"/>`}return p+`<circle cx="${x}" cy="${y}" r="${2.6*s}" fill="#ffd257"/>`}
+const OL='#2b2140';
+const ln=(w=5)=>`stroke="${OL}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+function accSVG(a,G){
+  const{cx,cy,rx,ry}=G,top=cy-ry,ey=cy-ry*.12,L=ln(3.5);
+  if(a==='ribbon')return`<g transform="translate(${cx+rx*.55} ${top+14}) rotate(15)"><path d="M0 0 L-17 -11 L-17 11Z" fill="#ff5c8a" ${L}/><path d="M0 0 L17 -11 L17 11Z" fill="#ff5c8a" ${L}/><circle r="5.5" fill="#ff2e6a" ${L}/></g>`;
+  if(a==='tie'){const y=cy+ry*.3;return`<path d="M${cx-8} ${y} h16 l-4 8 h-8z" fill="#22305e" ${L}/><path d="M${cx-4} ${y+8} h8 l6 20 -10 9 -10 -9z" fill="#3b5291" ${L}/>`}
+  if(a==='beret')return`<ellipse cx="${cx-4}" cy="${top+4}" rx="${rx*.85}" ry="13" fill="#e04848" ${L}/><circle cx="${cx-4}" cy="${top-9}" r="4" fill="#e04848" ${L}/>`;
+  if(a==='shades')return`<g ${L}><rect x="${cx-38}" y="${ey-11}" width="32" height="21" rx="9" fill="#1d1d2b"/><rect x="${cx+6}" y="${ey-11}" width="32" height="21" rx="9" fill="#1d1d2b"/><path d="M${cx-6} ${ey-4} h12" fill="none"/></g><path d="M${cx-31} ${ey-6} h9 M${cx+13} ${ey-6} h9" stroke="#fff" stroke-width="2.5" opacity=".6" stroke-linecap="round"/>`;
+  if(a==='flowers'){let s=`<path d="M${cx-38} ${top+12} Q${cx} ${top-6} ${cx+38} ${top+12}" stroke="#3fa34d" stroke-width="4" fill="none"/>`;[[-36,10],[-18,3],[0,0],[18,3],[36,10]].forEach(([dx,dy])=>s+=flowerSVG(cx+dx,top+dy,1.3));return s}
+  if(a==='phones')return`<path d="M${cx-rx+2} ${ey} Q${cx-rx} ${top-16} ${cx} ${top-16} Q${cx+rx} ${top-16} ${cx+rx-2} ${ey}" stroke="#333" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="${cx-rx-10}" y="${ey-14}" width="20" height="30" rx="8" fill="#ff7a45" ${L}/><rect x="${cx+rx-10}" y="${ey-14}" width="20" height="30" rx="8" fill="#ff7a45" ${L}/>`;
+  if(a==='crownS')return`<g transform="rotate(-15 ${cx+24} ${top})"><path d="M${cx+8} ${top+8} L${cx+10} ${top-12} L${cx+18} ${top-2} L${cx+24} ${top-16} L${cx+30} ${top-2} L${cx+38} ${top-12} L${cx+40} ${top+8}Z" fill="#ffc83d" ${L}/></g>`;
+  if(a==='starpin')return star(cx-rx*.5,top+18,12,'#ffd23f',OL);
+  if(a==='scarf'){const y=ey+33;return`<path d="M${cx-rx*.82} ${y} Q${cx} ${y+14} ${cx+rx*.82} ${y} L${cx+rx*.8} ${y+11} Q${cx} ${y+25} ${cx-rx*.8} ${y+11}Z" fill="#e5484d" ${L}/><rect x="${cx+12}" y="${y+13}" width="13" height="26" rx="4" fill="#e5484d" ${L}/><path d="M${cx+14} ${y+31} h9" stroke="#fff" stroke-width="2.5"/>`}
+  if(a==='straw')return`<ellipse cx="${cx}" cy="${top+6}" rx="${rx*1.05}" ry="13" fill="#f2c46d" ${L}/><path d="M${cx-rx*.5} ${top+4} Q${cx-rx*.48} ${top-24} ${cx} ${top-24} Q${cx+rx*.48} ${top-24} ${cx+rx*.5} ${top+4}Z" fill="#f7d488" ${L}/><path d="M${cx-rx*.5} ${top-3} Q${cx} ${top+3} ${cx+rx*.5} ${top-3}" stroke="#e5484d" stroke-width="6" fill="none"/>`;
+  if(a==='roundg')return`<g fill="none" stroke="${OL}" stroke-width="3.5"><circle cx="${cx-21}" cy="${ey}" r="16"/><circle cx="${cx+21}" cy="${ey}" r="16"/><path d="M${cx-5} ${ey-2} Q${cx} ${ey-7} ${cx+5} ${ey-2}"/></g>`;
+  return'';
+}
+function monOf(m,size,cls=''){return monSVG(m.sp,stageOf(m),m.shiny,size,cls,m.acc)}
+function monSVG(sp,st,shiny,size=170,cls='',acc=null){
+  const P=SPECIES[sp],K=P.kind,id='m'+(++gid);
+  const G=[{cx:100,cy:138,rx:50,ry:44},{cx:100,cy:132,rx:54,ry:52},{cx:100,cy:126,rx:55,ry:60}][st];
+  const{cx,cy,rx,ry}=G,top=cy-ry,ey=cy-ry*.12,bot=cy+ry,S2=st===2;
+  const B=`url(#${id}b)`;
+  const X=(s,dx)=>(cx+s*dx).toFixed(1);
+  const sym=f=>f(-1)+f(1);
+  const ol=(d,w,col)=>`<path d="${d}" fill="none" ${ln(w+9)}/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const mane=(n,R,r,c1,c2)=>{let s='';const hy=cy-ry*.18;
+    if(c2)for(let i=0;i<n;i++){const a=Math.PI*2*(i+.5)/n;s+=`<path d="M${(cx+Math.cos(a-.2)*R).toFixed(1)} ${(hy+Math.sin(a-.2)*R*.9).toFixed(1)} L${(cx+Math.cos(a)*(R+r+10)).toFixed(1)} ${(hy+Math.sin(a)*(R+r+6)*.9).toFixed(1)} L${(cx+Math.cos(a+.2)*R).toFixed(1)} ${(hy+Math.sin(a+.2)*R*.9).toFixed(1)}Z" fill="${c2}" ${ln(4)}/>`}
+    for(let i=0;i<n;i++){const a=Math.PI*2*i/n;s+=`<circle cx="${(cx+Math.cos(a)*R).toFixed(1)}" cy="${(hy+Math.sin(a)*R*.9).toFixed(1)}" r="${r}" fill="${c1}" ${ln(4)}/>`}
+    return s};
+  let aura='',back='',face='',front='',eyeMode='open',mouth=true,cheek=true,arms=st>=1,mdy=0;
+  if(S2)aura=`<circle cx="100" cy="${cy-6}" r="96" fill="url(#${id}g)"/>`+star(24,46,10,'#fff',OL)+star(178,36,8,'#fff',OL)+star(184,150,7,'#fff',OL);
+  if(K==='fox'){
+    const n=S2?3:1;
+    for(let i=0;i<n;i++){const r=(i-(n-1)/2)*30;
+      back+=`<g transform="rotate(${r} ${cx+rx*.4} ${cy+ry*.45})"><path d="M${cx+rx*.3} ${cy+ry*.55} C${cx+rx*1.45} ${cy+ry*.7} ${cx+rx*1.55} ${cy-ry*.3} ${cx+rx*1.12} ${cy-ry*.72} C${cx+rx*1.05} ${cy-ry*.15} ${cx+rx*.85} ${cy+ry*.15} ${cx+rx*.3} ${cy+ry*.2}Z" fill="${B}" ${ln()}/><ellipse cx="${cx+rx*1.2}" cy="${cy-ry*.52}" rx="9" ry="13" fill="#fff" ${ln(4)} transform="rotate(25 ${cx+rx*1.2} ${cy-ry*.52})"/></g>`}
+    back+=sym(s=>`<path d="M${X(s,rx*.8)} ${top+ry*.45} L${X(s,rx*.66)} ${top-24-st*8} L${X(s,rx*.08)} ${top+5}Z" fill="${B}" ${ln()}/><path d="M${X(s,rx*.64)} ${top+ry*.3} L${X(s,rx*.6)} ${top-9-st*7} L${X(s,rx*.3)} ${top+10}Z" fill="${P.a}"/>`);
+    if(st>=1)front+=`<path d="M${cx} ${top+6} l9 11 -9 11 -9 -11z" fill="${P.a}" ${ln(3.5)}/><path d="M${cx-3} ${top+12} l3 -3" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`;
+    if(S2)aura+=`<path d="M30 92 l8 11 -8 11 -8 -11z" fill="${P.l}" ${ln(3)}/><path d="M172 84 l7 10 -7 10 -7 -10z" fill="${P.l}" ${ln(3)}/>`;
+  }else if(K==='owl'){
+    arms=false;mouth=false;cheek=false;
+    back+=sym(s=>`<path d="M${X(s,rx*.72)} ${top+ry*.42} L${X(s,rx*.88+st*4)} ${top-16-st*10} L${X(s,rx*.18)} ${top+8}Z" fill="${P.d}" ${ln()}/>`);
+    face+=sym(s=>`<circle cx="${X(s,21)}" cy="${ey}" r="19" fill="${P.l}"/>`);
+    front+=sym(s=>`<path d="M${X(s,rx*.98)} ${cy-ry*.15} Q${X(s,rx*1.3+st*5)} ${cy+ry*.4} ${X(s,rx*.62)} ${cy+ry*.82} Q${X(s,rx*.8)} ${cy+ry*.35} ${X(s,rx*.98)} ${cy-ry*.15}Z" fill="${P.d}" ${ln()}/>`);
+    front+=`<path d="M${cx-7} ${ey+15} L${cx+7} ${ey+15} L${cx} ${ey+26}Z" fill="${P.a}" ${ln(3.5)}/>`;
+    if(st>=1)for(let i=0;i<3;i++)front+=`<path d="M${cx-18+i*13} ${cy+ry*.42} l5 5 5 -5" stroke="${P.d}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    if(S2)front+=`<circle cx="${cx+21}" cy="${ey}" r="17" fill="none" stroke="#ffc83d" stroke-width="5"/><path d="M${cx+37} ${ey+6} Q${cx+46} ${ey+30} ${cx+30} ${ey+44}" stroke="#ffc83d" stroke-width="2.5" fill="none"/>`;
+  }else if(K==='dragon'){
+    const tx=cx+rx*1.5,ty=cy-ry*.25;
+    back+=ol(`M${cx+rx*.5} ${cy+ry*.6} Q${cx+rx*1.5} ${cy+ry*.75} ${tx} ${ty}`,14+st*2,P.c);
+    back+=S2?`<path d="M${tx} ${ty+8} C${tx-17} ${ty-6} ${tx-6} ${ty-26} ${tx+2} ${ty-42} C${tx+6} ${ty-26} ${tx+21} ${ty-10} ${tx} ${ty+8}Z" fill="#ff9d1f" ${ln(4)}/><path d="M${tx} ${ty+2} C${tx-7} ${ty-6} ${tx-2} ${ty-16} ${tx+1} ${ty-25} C${tx+4} ${ty-14} ${tx+9} ${ty-6} ${tx} ${ty+2}Z" fill="#fff36b"/>`
+      :`<path d="M${tx-11} ${ty+3} L${tx} ${ty-18} L${tx+11} ${ty+3} L${tx} ${ty-2}Z" fill="${P.a}" ${ln(4)}/>`;
+    if(st>=1)back+=sym(s=>`<path d="M${X(s,rx*.5)} ${cy-ry*.25} L${X(s,rx*1.35+st*8)} ${cy-ry*.95-st*6} L${X(s,rx*1.12+st*4)} ${cy-ry*.2} L${X(s,rx*1.3+st*6)} ${cy+ry*.05} L${X(s,rx*.75)} ${cy+ry*.15}Z" fill="${P.d}" ${ln()}/>`);
+    back+=sym(s=>`<path d="M${X(s,20)} ${top+10} Q${X(s,36+st*3)} ${top-10-st*6} ${X(s,24+st*4)} ${top-26-st*9} Q${X(s,18)} ${top-6} ${X(s,6)} ${top+6}Z" fill="${P.a}" ${ln()}/>`);
+    for(let i=0;i<3;i++)front+=`<path d="M${cx-14+i*2} ${cy+ry*(.25+i*.18)} h${28-i*4}" stroke="${P.d}" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/>`;
+  }else if(K==='lion'){
+    mdy=5;
+    if(st===0)back+=[-12,0,12].map(d=>`<circle cx="${cx+d}" cy="${top+(d?4:-1)}" r="10" fill="${P.a}" ${ln(4)}/>`).join('');
+    else back+=st===1?mane(11,rx*.92,15,P.a):mane(15,rx*1.02,17,P.a,'#d9381e');
+    back+=sym(s=>`<circle cx="${X(s,rx*.62)}" cy="${top+12}" r="12" fill="${P.c}" ${ln()}/><circle cx="${X(s,rx*.62)}" cy="${top+13}" r="6" fill="${P.d}"/>`);
+    back+=ol(`M${cx+rx*.6} ${cy+ry*.6} Q${cx+rx*1.4} ${cy+ry*.7} ${cx+rx*1.35} ${cy}`,8,P.c)+`<circle cx="${cx+rx*1.35}" cy="${cy-6}" r="11" fill="${P.a}" ${ln(4)}/>`;
+    front+=`<path d="M${cx-7} ${ey+11} h14 l-7 7z" fill="#6b3a2a" ${ln(2.5)}/>`;
+  }else if(K==='bird'){
+    arms=false;mouth=false;
+    back+=sym(s=>`<path d="M${X(s,rx*.7)} ${cy-ry*.15} Q${X(s,rx*1.3+st*10)} ${cy-ry*.75-st*8} ${X(s,rx*1.42+st*10)} ${cy+ry*.25} Q${X(s,rx*1.2)} ${cy+ry*.15} ${X(s,rx*1.15)} ${cy+ry*.4} Q${X(s,rx*1)} ${cy+ry*.3} ${X(s,rx*.8)} ${cy+ry*.45}Z" fill="${P.d}" ${ln()}/>`);
+    if(S2)back+=sym(s=>`<path d="M${X(s,rx*.85)} ${cy-ry*.05} Q${X(s,rx*1.3)} ${cy-ry*.5} ${X(s,rx*1.42)} ${cy+ry*.08} Q${X(s,rx*1.15)} ${cy+ry*.02} ${X(s,rx*.95)} ${cy+ry*.25}Z" fill="${P.a}" ${ln(4)}/>`);
+    [0,-15,15].slice(0,st+1).forEach(d=>back+=ol(`M${cx} ${top+8} Q${cx+d*.5} ${top-12-st*5} ${cx+d} ${top-24-st*8}`,7,P.a));
+    if(st>=1)back+=ol(`M${cx+rx*.3} ${bot-8} Q${cx+rx*.9} ${bot+2} ${cx+rx*1.2} ${bot-16}`,9,P.d);
+    front+=`<path d="M${cx-8} ${ey+14} L${cx+8} ${ey+14} L${cx} ${ey+25}Z" fill="${P.a}" ${ln(3.5)}/>`;
+  }else if(K==='bot'){
+    cheek=false;
+    back+=sym(s=>ol(`M${X(s,rx*.35)} ${top+8} L${X(s,rx*.55)} ${top-16-st*4}`,4,P.d)+`<path d="M${X(s,rx*.55)} ${top-30-st*4} l-7 12 h7 l-5 12 14 -16 h-7 l5 -8z" fill="${P.a}" ${ln(3)}/>`);
+    if(st>=1)back+=ol(`M${cx+rx*.6} ${cy+ry*.5} l20 -6 -9 -11 22 -11`,7,P.a);
+    front+=sym(s=>`<path d="M${X(s,rx*.64)} ${ey+9} l-4 7 h6 l-4 7" stroke="${P.a}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
+    if(st>=1){const y=cy+ry*.42;front+=`<rect x="${cx-17}" y="${y}" width="34" height="${20+st*3}" rx="6" fill="#123448" ${ln(3.5)}/><text x="${cx}" y="${y+15+st}" text-anchor="middle" font-size="14" font-weight="900" fill="${P.a}" font-family="monospace">${S2?'∑π':'+−'}</text>`}
+  }else if(K==='bunny'){
+    const L=38+st*10;
+    back+=sym(s=>`<g transform="rotate(${s*(st===0?55:14)} ${X(s,18)} ${top+8})"><ellipse cx="${X(s,18)}" cy="${top+8-L/2}" rx="12" ry="${L/2}" fill="${B}" ${ln()}/><ellipse cx="${X(s,18)}" cy="${top+11-L/2}" rx="5.5" ry="${L/2-8}" fill="#ffc1d9"/></g>`);
+    if(st<2)eyeMode='sleep';
+    if(st===1)front+=`<text x="${cx+rx*.7}" y="${top+6}" font-size="20" font-weight="900" fill="${P.d}">z</text><text x="${cx+rx*.95}" y="${top-12}" font-size="14" font-weight="900" fill="${P.d}">z</text>`;
+    if(S2)aura+=`<path d="M146 34 a28 28 0 1 0 30 38 a22 22 0 1 1 -30 -38z" fill="${P.a}" ${ln(4)}/>`;
+  }else if(K==='bat'){
+    back+=sym(s=>`<path d="M${X(s,rx*.55)} ${cy-ry*.2} L${X(s,rx*1.25+st*9)} ${cy-ry*.85-st*5} Q${X(s,rx*1.2+st*7)} ${cy-ry*.35} ${X(s,rx*1.38+st*9)} ${cy-ry*.1} Q${X(s,rx*1.12)} ${cy} ${X(s,rx*1.22+st*6)} ${cy+ry*.3} Q${X(s,rx*.95)} ${cy+ry*.15} ${X(s,rx*.75)} ${cy+ry*.3}Z" fill="${P.d}" ${ln()}/>`);
+    back+=sym(s=>`<path d="M${X(s,rx*.7)} ${top+ry*.4} L${X(s,rx*.55)} ${top-20-st*6} L${X(s,rx*.15)} ${top+6}Z" fill="${B}" ${ln()}/><path d="M${X(s,rx*.55)} ${top+ry*.28} L${X(s,rx*.52)} ${top-6-st*5} L${X(s,rx*.32)} ${top+10}Z" fill="${P.a}" opacity=".7"/>`);
+    front+=`<path d="M${cx-7} ${ey+19+(st?1:3)} l2.5 6 2.5 -6z M${cx+2} ${ey+19+(st?1:3)} l2.5 6 2.5 -6z" fill="#fff" ${ln(1.5)}/>`;
+    if(st>=1)aura+=`<path d="M146 34 a${18+st*6} ${18+st*6} 0 1 0 ${20+st*7} ${26+st*8} a${14+st*5} ${14+st*5} 0 1 1 ${-20-st*7} ${-26-st*8}z" fill="${P.a}" ${ln(4)}/>`;
+  }else if(K==='cat'){
+    if(st>=1){const R0=rx*1.15+st*6;let r='';for(let i=0;i<12;i++){const a=Math.PI*2*i/12;r+=`<path d="M${(cx+Math.cos(a)*R0).toFixed(1)} ${(cy-8+Math.sin(a)*R0).toFixed(1)} L${(cx+Math.cos(a+.13)*(R0+15)).toFixed(1)} ${(cy-8+Math.sin(a+.13)*(R0+15)).toFixed(1)} L${(cx+Math.cos(a+.26)*R0).toFixed(1)} ${(cy-8+Math.sin(a+.26)*R0).toFixed(1)}Z" fill="#ffd84a" ${ln(3)}/>`}
+      aura+=r+`<circle cx="${cx}" cy="${cy-8}" r="${R0}" fill="#fff1b8" ${ln(3)}/>`}
+    back+=ol(`M${cx+rx*.6} ${cy+ry*.55} Q${cx+rx*1.5} ${cy+ry*.6} ${cx+rx*1.35} ${cy-ry*.1} Q${cx+rx*1.25} ${cy-ry*.4} ${cx+rx*1.0} ${cy-ry*.25}`,9,P.c);
+    back+=sym(s=>`<path d="M${X(s,rx*.78)} ${top+ry*.38} L${X(s,rx*.62)} ${top-14-st*4} L${X(s,rx*.15)} ${top+6}Z" fill="${B}" ${ln()}/><path d="M${X(s,rx*.6)} ${top+ry*.26} L${X(s,rx*.58)} ${top-3-st*3} L${X(s,rx*.32)} ${top+10}Z" fill="#ffc1d9"/>`);
+    front+=sym(s=>`<path d="M${X(s,rx*.42)} ${ey+16} L${X(s,rx*.95)} ${ey+11} M${X(s,rx*.42)} ${ey+21} L${X(s,rx*.95)} ${ey+24}" stroke="${OL}" stroke-width="2.5" stroke-linecap="round"/>`);
+  }else if(K==='spirit'){
+    const fl=(x,y,s,c1,c2)=>`<path d="M${x} ${y} C${x-16*s} ${y-12*s} ${x-8*s} ${y-34*s} ${x+2*s} ${y-50*s} C${x+6*s} ${y-30*s} ${x+22*s} ${y-16*s} ${x} ${y}Z" fill="${c1}" ${ln(4)}/><path d="M${x} ${y-4*s} C${x-7*s} ${y-12*s} ${x-3*s} ${y-22*s} ${x+s} ${y-32*s} C${x+4*s} ${y-20*s} ${x+10*s} ${y-12*s} ${x} ${y-4*s}Z" fill="${c2}"/>`;
+    if(st>=1)back+=fl(cx-24,top+18,.7+st*.15,'#ff8a3d','#ffe066')+fl(cx+24,top+18,.7+st*.15,'#ff8a3d','#ffe066');
+    back+=fl(cx,top+14,1+st*.25,'#ff8a3d','#ffe066');
+    if(S2)back+=fl(cx-rx*.95,cy-ry*.05,.6,'#ff6b3d','#ffd84a')+fl(cx+rx*.95,cy-ry*.05,.6,'#ff6b3d','#ffd84a');
+  }else if(K==='king'){
+    back+=`<path d="M${cx-rx*.85} ${cy-ry*.2} Q${cx-rx*1.5} ${bot+4} ${cx-rx*.9} ${bot+6} L${cx+rx*.9} ${bot+6} Q${cx+rx*1.5} ${bot+4} ${cx+rx*.85} ${cy-ry*.2}Z" fill="#7b3fe4" ${ln()}/>`;
+    back+=mane(15,rx*1.02,16,'#fff3b0','#ffb800');
+    front+=`<path d="M${cx-24} ${top+6} L${cx-28} ${top-22} L${cx-12} ${top-8} L${cx} ${top-30} L${cx+12} ${top-8} L${cx+28} ${top-22} L${cx+24} ${top+6}Z" fill="#ffc400" ${ln(4)}/><circle cx="${cx}" cy="${top-5}" r="4.5" fill="${P.a}"/>`;
+  }
+  const feet=sym(s=>`<ellipse cx="${X(s,rx*.45)}" cy="${bot-3}" rx="15" ry="9" fill="${P.d}" ${ln()}/>`);
+  const body=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${B}" ${ln()}/><ellipse cx="${cx}" cy="${cy+ry*.38}" rx="${rx*.6}" ry="${ry*.46}" fill="${P.b}"/><ellipse cx="${cx-rx*.48}" cy="${cy-ry*.55}" rx="${rx*.2}" ry="${ry*.1}" fill="#fff" opacity=".75" transform="rotate(-35 ${cx-rx*.48} ${cy-ry*.55})"/>`;
+  const armsS=arms?sym(s=>`<ellipse cx="${X(s,rx*.93)}" cy="${cy+ry*.22}" rx="9" ry="13" fill="${P.c}" ${ln(4.5)} transform="rotate(${s*-25} ${X(s,rx*.93)} ${cy+ry*.22})"/>`):'';
+  const ex=21,eh=S2?12.5:14.5;
+  const eye=s=>{const x=cx+s*ex;
+    if(eyeMode==='sleep')return`<path d="M${x-11} ${ey-1} Q${x} ${ey+8} ${x+11} ${ey-1}" fill="none" ${ln(4.5)}/>`;
+    return`<ellipse cx="${x}" cy="${ey}" rx="12" ry="${eh}" fill="#fff" ${ln(3.5)}/><ellipse cx="${x-s}" cy="${ey+2}" rx="8.5" ry="${eh-3.5}" fill="url(#${id}e)"/><circle cx="${x-s}" cy="${ey+3}" r="4" fill="#12091f"/><circle cx="${x+3.5}" cy="${ey-3.5}" r="3.8" fill="#fff"/><circle cx="${x-3}" cy="${ey+6}" r="1.7" fill="#fff"/>`};
+  const brows=S2&&eyeMode!=='sleep'?sym(s=>`<path d="M${X(s,ex+12)} ${ey-20} L${X(s,ex-7)} ${ey-14}" fill="none" ${ln(4.5)}/>`):'';
+  const my=ey+19+mdy;
+  const mth=!mouth?'':st===0?`<path d="M${cx-8} ${my} q4 5 8 0 q4 5 8 0" fill="none" ${ln(3.5)}/>`
+    :st===1?`<path d="M${cx-9} ${my-1} Q${cx} ${my+12} ${cx+9} ${my-1}Z" fill="#d9415c" ${ln(3.5)}/><path d="M${cx+2} ${my} l3 5 2 -5z" fill="#fff"/>`
+    :`<path d="M${cx-12} ${my-2} Q${cx} ${my+13} ${cx+12} ${my-2}Z" fill="#d9415c" ${ln(3.5)}/><path d="M${cx-8} ${my-1} l3 5 2 -5z M${cx+3} ${my-1} l3 5 2 -5z" fill="#fff"/>`;
+  const chk=cheek?sym(s=>`<ellipse cx="${X(s,rx*.64)}" cy="${ey+15}" rx="8" ry="5" fill="#ff6f91" opacity=".45"/>`):'';
+  const defs=`<defs><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.l}"/><stop offset=".5" stop-color="${P.c}"/><stop offset="1" stop-color="${P.d}"/></linearGradient><linearGradient id="${id}e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.d}"/><stop offset="1" stop-color="#140a26"/></linearGradient><radialGradient id="${id}g"><stop offset="0" stop-color="${P.l}" stop-opacity=".95"/><stop offset=".6" stop-color="${P.c}" stop-opacity=".35"/><stop offset="1" stop-color="${P.c}" stop-opacity="0"/></radialGradient></defs>`;
+  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="${size}" height="${size}" class="${cls}" style="overflow:visible;${shiny?'filter:hue-rotate(150deg) saturate(1.3)':''}">${defs}${aura}${back}${feet}${body}${armsS}${face}<g class="eyes">${sym(eye)}</g>${brows}${mth}${chk}${front}${acc?accSVG(acc,G):''}${shiny?star(168,28,10,'#fff176',OL):''}</svg>`;
+}
+function eggSVG(ready,size=130,cls=''){
+  return`<svg viewBox="0 0 120 140" width="${size}" height="${size*140/120}" class="egg ${ready?'ready':''} ${cls}">
+<ellipse cx="60" cy="132" rx="34" ry="6" fill="rgba(160,110,70,.15)"/>
+<path d="M60 10 C88 10 106 56 106 84 C106 114 86 130 60 130 C34 130 14 114 14 84 C14 56 32 10 60 10Z" fill="#fff7e8" stroke="${OL}" stroke-width="4"/>
+<circle cx="42" cy="58" r="9" fill="#ffc35a"/><circle cx="76" cy="44" r="6" fill="#ff8fb0"/><circle cx="80" cy="92" r="11" fill="#7cc8ff"/><circle cx="38" cy="102" r="6" fill="#5fdca8"/>
+<ellipse cx="40" cy="36" rx="8" ry="5" fill="#fff" transform="rotate(-35 40 36)"/>
+${ready?`<path d="M22 74 L36 66 L46 76 L58 64 L68 76 L80 66 L98 76" stroke="${OL}" stroke-width="3.5" fill="none" stroke-linejoin="round"/>`:''}
+</svg>`;
+}
+
+/* ========= 今日のピックアップ（2倍） ========= */
+function ensurePick(){
+  const t=today();if(S.mis&&S.mis.day===t&&S.mis.pick)return;
+  const R=rng(+t.replace(/-/g,'')%2147483646+1);R();R();R();
+  const pool=PICK_POOL.slice(),out=[],used=new Set();
+  while(out.length<3&&pool.length){const id=pool.splice(Math.floor(R()*pool.length),1)[0],c=TASKS.find(x=>x.id===id).cat;if(used.has(c)&&pool.some(p=>!used.has(TASKS.find(x=>x.id===p).cat)))continue;used.add(c);out.push(id)}
+  S.mis={day:t,pick:out,box:false};save();
+}
+const isPick=id=>S.mis.pick.includes(id);
+const pickDone=id=>S.log.some(e=>e.day===today()&&e.tid===id&&e.pick);
+function openBox(){
+  if(todayXp()<DAY_GOAL||S.mis.box)return;S.mis.box=true;
+  const un=Object.keys(ACC).filter(k=>!S.items[k]);const r=Math.random();let msg,xp=20;
+  if(r<.4&&un.length){const a=pick(un);S.items[a]=true;msg=`<div style="font-size:64px">${ACC[a].icon}</div><h3>${ACC[a].name} をゲット！</h3><p>ずかんの「きせかえ」で相棒につけられるよ</p>`}
+  else if(r<.65){S.egg.p+=60;msg=`<div style="font-size:64px">🥚</div><h3>たまごが ぽかぽか +60！</h3><p>次の子に会える日が近づいた</p>`}
+  else{xp=pick([30,40,50]);msg=`<div style="font-size:64px">💎</div><h3>経験値 +${xp}！</h3><p>相棒がぐんと育った</p>`}
+  act('🎁 宝箱：今日100XP達成',xp,null,{type:'bonus'});
+  modal(`<div class="boxanim">🎁</div><p>ガタガタ…</p>`);snd('pop');
+  setTimeout(()=>{modal(`<div class="small">今日 ${DAY_GOAL}XP 達成！</div>${msg}<p class="small">内定の木に花がさいたよ 🌸</p><button class="btn" data-act="close">やった！</button>`);snd('box');confetti(60)},1100);
+}
+
+/* ========= 記録 ========= */
+function act(label,xp,cat,extra={}){
+  const t=today();
+  const m=activeMon();
+  const before=m?{lv:lvInfo(m.xp).lv,st:stageOf(m),name:monName(m)}:null;
+  const wasReady=eggReady(),goalBefore=todayXp()>=DAY_GOAL;
+  const e=Object.assign({id:S.nextId++,t:Date.now(),day:t,label,xp,cat,mon:m?m.id:null,type:'task',eggAdd:0,eggCycle:S.eggCycle},extra);
+  S.total+=xp;
+  if(m)m.xp+=xp;
+  if(!wasReady&&isAction(e)){e.eggAdd=xp;S.egg.p+=xp;if(cat)S.egg.counts[cat]=(S.egg.counts[cat]||0)+1}
+  const d=S.days[t]||(S.days[t]={xp:0,n:0});
+  const firstToday=isAction(e)&&d.n===0;
+  d.xp+=xp;if(isAction(e))d.n++;
+  S.log.unshift(e);if(S.log.length>800)S.log.length=800;
+  cntAdd(e,1);
+  // 遠征：記録したXPのぶん進む
+  let expBackNow=false;
+  if(S.exp&&isAction(e)&&S.exp.prog<S.exp.need){const add=Math.min(xp,S.exp.need-S.exp.prog);S.exp.prog+=add;e.expAdd=add;e.expKey=expKey();expBackNow=S.exp.prog>=S.exp.need}
+  // 連続記録のごほうび
+  let streakMsg=null;
+  if(firstToday){const s=streakInfo().cur;
+    if(STREAK_GIFTS.includes(s)){const un=Object.keys(ACC).filter(k=>!S.items[k]);
+      if(un.length){const g=pick(un);S.items[g]=true;streakMsg=`🔥 ${s}日連続！ごほうびに ${ACC[g].icon}${ACC[g].name}`}else streakMsg=`🔥 ${s}日連続！すごすぎる`}
+    else streakMsg=s>1?`🔥 ${s}日連続！`:'🔥 今日もスタート！'}
+  save();
+  hopNext=true;say=pick(PRAISE);
+  let evo=null;
+  if(m){const a=lvInfo(m.xp).lv,ast=stageOf(m);
+    if(ast>before.st){markSeen(m.sp,ast);evo={m,from:before.name,st:ast}}
+    else if(a>before.lv){setTimeout(()=>{toast(`${monName(m)} が Lv${a} になった！`);snd('up')},250)}}
+  if(streakMsg)setTimeout(()=>{toast(streakMsg);snd('stamp');if(streakMsg.includes('ごほうび'))confetti(40)},evo?1500:650);
+  if(!goalBefore&&todayXp()>=DAY_GOAL&&isAction(e))setTimeout(()=>{toast('🎁 今日100XP達成！宝箱があいたよ');snd('up')},1300);
+  if(!wasReady&&eggReady()&&S.mons.length)setTimeout(()=>toast('🥚 たまごがかえりそう！'),evo?0:500);
+  if(expBackNow){const em=expMon();setTimeout(()=>{toast(`🗺️ ${em?monName(em):'仲間'}が遠征から帰ってきた！`);snd('up')},900)}
+  render();
+  if(evo)showEvolve(evo);
+  else if(!wasReady&&eggReady()&&!S.mons.length)setTimeout(hatch,500);
+  checkAll();
+  return e;
+}
+function doTask(t,el){
+  const pk=isPick(t.id)&&!pickDone(t.id),xp=pk?t.xp*2:t.xp;
+  if(el){floatAt(el,`+${xp}`);burst(el,pk?'⚡':'✨',pk?9:6)}
+  snd(pk?'coin':'pop');closeSheet();
+  const e=act(t.name+(pk?'（2倍）':''),xp,t.cat,{tid:t.id,pick:pk});
+  snack(`✓「${t.name}」+${xp}XP${pk?' ⚡2倍':''}`,e.id);
+  return e;
+}
+function showEvolve({m,from,st}){
+  save();
+  modal(`<div class="small">おや…？</div><h3>${esc(from)} のようすが…！</h3>
+  <div class="flash">${monSVG(m.sp,st,m.shiny,200,'',m.acc)}</div>
+  <h3>${esc(monName(m))} に進化した！</h3><p>${st===2?'最終進化！ここまで積み上げたきみの力だよ。':'行動したぶんだけ、ちゃんと強くなってる。'}</p>
+  <button class="btn" data-act="close">やったね</button>`);
+  confetti(70);snd('box');
+}
+function hatch(){
+  if(!eggReady())return;
+  const counts=S.egg.counts;let pool=[];
+  for(const sp in SPECIES){const P=SPECIES[sp];if(P.legend||P.hidden)continue;const n=counts[P.cat]||0;for(let i=0;i<n;i++)pool.push(sp)}
+  if(!pool.length)pool=Object.keys(SPECIES).filter(k=>!SPECIES[k].legend&&!SPECIES[k].hidden);
+  const sp=pick(pool),shiny=Math.random()<.05;
+  const m={id:S.nextId++,sp,xp:0,shiny,born:today(),nick:null};
+  S.mons.push(m);markSeen(sp,0);
+  if(!S.active)S.active=m.id;
+  const first=S.egg.need<=1;
+  S.egg={p:0,need:first?120:Math.min(320,S.egg.need+40),counts:{}};S.eggCycle++;
+  save();render();
+  modal(`<div class="small">パキッ…！</div><h3>${esc(SPECIES[sp].names[0])} がうまれた！</h3>
+  <div class="flash">${monSVG(sp,0,shiny,190)}</div>
+  ${shiny?'<div class="shiny">✨ 色ちがい！めったに出ないよ ✨</div>':''}
+  <p>${esc(SPECIES[sp].desc)}${first?'<br>記録するほど、この子が育っていくよ。':''}</p>
+  ${!first&&S.active!==m.id?`<button class="btn ghost" data-act="setActive" data-id="${m.id}" style="margin-right:6px">相棒にする</button>`:''}
+  <button class="btn" data-act="close">よろしく！</button>`);
+  confetti(50);snd('box');setTimeout(checkAll,600);
+}
+function addCo(name){
+  name=name.trim();if(!name)return;
+  S.cos.unshift({id:S.nextId++,name,stage:0,end:false,added:today()});
+  act(`🏢 ${name} を登録`,5,'kigyo',{type:'coAdd'});
+}
+function advCo(id){
+  const c=S.cos.find(x=>x.id===id);if(!c||c.end||c.stage>=7)return;
+  const prev=c.stage;c.stage++;
+  const xp=10+c.stage*5+(c.stage===7?20:0);
+  const e=act(`${c.name}：${STAGES[c.stage]}`,xp,STAGE_CAT[c.stage],{type:'co',coId:id,prevStage:prev});
+  snack(`✓ ${c.name}：${STAGES[c.stage]}`,e.id);
+  if(c.stage===7)naitei(c,e);
+}
+function naitei(c,e){
+  let html=`<div class="small">おめでとう！！！</div><h3>🏆 ${esc(c.name)} 内定！</h3>`;
+  if(!S.mons.some(m=>m.sp==='naiteio')){
+    const m={id:S.nextId++,sp:'naiteio',xp:0,shiny:false,born:today(),nick:null};
+    S.mons.push(m);markSeen('naiteio',2);e.addedMon=m.id;save();
+    html+=`<div class="flash">${monSVG('naiteio',2,false,200)}</div><p>内定の木に<b>金色の実</b>がなった！<br>伝説の王<b>ナイテイオー</b>も仲間になったよ。<br>ここまでの1枚1枚の葉っぱが、ぜんぶ実を結んだね。</p>`;
+  }else html+=`<div class="flash">${monSVG('naiteio',2,false,180)}</div><p>ナイテイオーも大よろこび！<br>ほんとうにおつかれさま。</p>`;
+  html+=`<button class="btn" data-act="close">ありがとう！</button>`;
+  render();modal(html);confetti(140);setTimeout(()=>confetti(80),900);snd('box');
+}
+function endCo(id){
+  const c=S.cos.find(x=>x.id===id);if(!c||c.end)return;
+  c.end=true;
+  act(`${c.name}：お見送り（でも経験値）`,15,'jibun',{type:'end',coId:id});
+  modal(`<h3>おつかれさま</h3>${activeMon()?monOf(activeMon(),140):''}
+  <p>落ちたんじゃなくて、<b>合わない会社が1つわかった</b>だけ。<br>ここまで進んだ経験は、次の会社でぜったい活きるよ。<br><b>+15 XP</b></p>
+  <button class="btn" data-act="close">次いこ</button>`);
+}
+// 記録を1つ取り消す（ひもづく記録もいっしょに）
+function removeAction(eid){
+  const e=S.log.find(x=>x.id===eid);if(!e)return;
+  S.log.filter(x=>x.parent===eid).forEach(revert);
+  revert(e);
+  $('#snack').classList.remove('show');
+  save();render();toast('↩ 取り消しました');
+}
+function revert(e){
+  const i=S.log.indexOf(e);if(i<0)return;
+  S.log.splice(i,1);S.total=Math.max(0,S.total-e.xp);
+  cntAdd(e,-1);
+  if(e.expAdd&&S.exp&&e.expKey===expKey())S.exp.prog=Math.max(0,S.exp.prog-e.expAdd);
+  const m=S.mons.find(x=>x.id===e.mon);if(m)m.xp=Math.max(0,m.xp-e.xp);
+  if(e.eggAdd&&e.eggCycle===S.eggCycle){S.egg.p=Math.max(0,S.egg.p-e.eggAdd);if(e.cat&&S.egg.counts[e.cat])S.egg.counts[e.cat]--}
+  const d=S.days[e.day];if(d){d.xp=Math.max(0,d.xp-e.xp);if(isAction(e))d.n=Math.max(0,d.n-1);if(!d.n&&!d.xp)delete S.days[e.day]}
+  if(e.type==='bonus'&&S.mis&&e.day===S.mis.day)S.mis.box=false;
+  const c=S.cos.find(x=>x.id===e.coId);
+  if(e.type==='co'&&c)c.stage=e.prevStage;
+  if(e.type==='end'&&c)c.end=false;
+  if(e.addedMon){S.mons=S.mons.filter(x=>x.id!==e.addedMon);if(S.active===e.addedMon)S.active=S.mons[0]?.id??null}
+}
+
+/* ========= 画面：共通 ========= */
+function catVars(c){const C=CATS[c];return`--col:${C.col};--bg:${C.bg};--sh:${C.sh}`}
+function header(){
+  const nt=nextTitle(S.total),cur=TITLES.filter(([a])=>S.total>=a).pop();
+  const pct=nt?((S.total-cur[0])/(nt[0]-cur[0]))*100:100,sk=streakInfo();
+  return`<div class="top"><span class="title-badge">${titleOf(S.total)}</span>
+  <div class="sp"><div class="bar"><i style="width:${pct}%"></i></div><div class="small" style="margin-top:2px">${nt?`次の称号まで あと${nt[0]-S.total}`:'最高の称号！'}</div></div>
+  <button class="hbtn" data-act="mute" aria-label="音">${S.mute?'🔇':'🔊'}</button><button class="streak" data-act="streakInfo">🔥${sk.cur}日</button></div>`;
+}
+
+/* ========= ホーム ========= */
+function homeView(){
+  const m=activeMon(),T=tod();let h=header();
+  // 相棒
+  if(m){
+    const st=stageOf(m),L=lvInfo(m.xp),r=eggReady(),pct=Math.min(100,Math.floor(S.egg.p/S.egg.need*100));
+    const line=say||pick(todayCount()?PRAISE.concat(GREET[T]):GREET[T].concat(IDLE));
+    h+=`<div class="card hero sky ${T}" style="background:${SKY[T]}">${T==='night'?'<div class="stars">✦ ✧ ✦ ✧ ✦</div>':''}
+    <div class="monwrap" data-act="poke"><div class="rays"></div>${monOf(m,140,'mon'+(hopNext?' hop':''))}</div>
+    <div class="sp heroinfo"><div class="bubble">${esc(line)}</div>
+    <div class="monname">${esc(monName(m))}<span class="lv">Lv${L.lv}</span></div>
+    <div class="bar g" style="margin:7px 0 3px"><i style="width:${L.rest/L.need*100}%"></i></div>
+    <div class="small">${st<2?`進化まで あと${(st===0?5:12)-L.lv}Lv`:`次のLvまで ${L.need-L.rest}XP`}</div>
+    <div class="hchips"><button class="hchip ${r?'ready':''}" data-act="${r?'hatch':'eggInfo'}">🥚 ${r?'かえる！':pct+'%'}</button>
+    ${S.exp?`<button class="hchip ${S.exp.prog>=S.exp.need?'ready':''}" data-act="goExp">🗺️ ${S.exp.prog>=S.exp.need?'帰還！':Math.floor(S.exp.prog/S.exp.need*100)+'%'}</button>`:S.mons.length>=2?'<button class="hchip" data-act="goExp">🗺️ 遠征</button>':''}</div></div></div>`;
+  }else{
+    h+=`<div class="card hero" style="background:${SKY.morning}"><div class="monwrap">${eggSVG(eggReady(),100)}</div>
+    <div class="sp heroinfo"><div class="monname">ふしぎなたまご</div><p class="small" style="margin:6px 0 0">何か<b>1つ記録</b>すると生まれるよ！</p></div></div>`;
+  }
+  // 今日＋連続
+  const sk=streakInfo(),tx=todayXp(),boxReady=tx>=DAY_GOAL&&!S.mis.box;
+  const wk=[];for(let i=6;i>=0;i--)wk.push(addDays(today(),-i));
+  h+=`<div class="card"><div class="row">
+    <div data-act="streakInfo" style="cursor:pointer"><div class="tbig">🔥${sk.cur}<small>日連続</small></div>
+    <div class="small">${sk.doneToday?`最高 ${sk.best}日`:sk.cur?`今日やると${sk.cur+1}日！`:'今日から始めよう'}</div></div>
+    <div class="sp" style="padding-left:8px"><div class="row" style="gap:6px"><b class="sp" style="font-size:14px">今日 ${tx}<span class="small"> / ${DAY_GOAL}XP</span></b>
+    ${boxReady?'<button class="boxbtn" data-act="openBox">🎁 あける</button>':`<span style="font-size:22px;${S.mis.box?'':'filter:grayscale(1);opacity:.5'}">${S.mis.box?'📭':'🎁'}</span>`}</div>
+    <div class="bar gold" style="margin-top:6px"><i style="width:${Math.min(100,tx/DAY_GOAL*100)}%"></i></div></div></div>
+    <div class="week">${wk.map(k=>{const d=S.days[k],on=d&&d.n>0,dt=new Date(k+'T00:00');return`<div><div class="wd">${'日月火水木金土'[dt.getDay()]}</div><div class="wc ${on?(d.xp>=DAY_GOAL?'gold':'on'):''} ${k===today()?'today':''}">${on?'🔥':''}</div></div>`}).join('')}</div></div>`;
+  // ピックアップ
+  h+=`<div class="card" style="padding-top:14px"><div class="row"><h2 class="sp" style="margin:0">⚡ 今日のピックアップ</h2><span class="pk">ポイント2倍</span></div>
+  ${S.mis.pick.map(id=>{const t=TASKS.find(x=>x.id===id),dn=pickDone(id);
+    return`<button class="mbtn ${dn?'done':''}" style="${catVars(t.cat)}" data-act="${dn?'undoPick':'task'}" data-id="${t.id}">
+    <span class="ic">${dn?'✓':CATS[t.cat].icon}</span>
+    <span class="lb">${esc(t.name)}<small>${dn?'タップで取り消し':`<s>+${t.xp}</s>+${t.xp*2} XP`}</small></span>
+    ${dn?'<span class="stamp">GET!</span>':'<span class="go">やった！</span>'}</button>`}).join('')}</div>`;
+  h+=`<button class="addbtn" data-act="openSheet"><span>＋</span> ほかのミッション（${allTasks().length}個）</button>`;
+  hopNext=false;
+  return h;
+}
+function tasksSheet(){
+  const doneToday=new Set(S.log.filter(e=>e.day===today()&&e.tid).map(e=>e.tid));
+  return`<div class="grip"></div><div class="row" style="margin-bottom:10px"><h2 class="sp" style="margin:0">✅ ミッション</h2><button class="btn sm ghost" data-act="closeSheet">とじる</button></div>
+  <div class="chips">${Object.entries(CATS).map(([k,v])=>`<button class="chip ${k===curCat?'on':''}" data-act="cat" data-cat="${k}">${v.icon} ${v.name}</button>`).join('')}</div>
+  <div class="tasks">${allTasks().filter(t=>t.cat===curCat).map(t=>{const pk=isPick(t.id)&&!pickDone(t.id);return`<button class="tbtn" style="${catVars(t.cat)}" data-act="task" data-id="${t.id}">
+  ${t.custom?`<span class="x" data-act="delTask" data-id="${t.id}">✕</span>`:pk?'<span class="tag pk2">⚡2倍</span>':doneToday.has(t.id)?'<span class="tag">今日✓</span>':''}
+  <b>${esc(t.name)}</b><span class="pill">+${pk?t.xp*2:t.xp} XP</span></button>`}).join('')}</div>
+  <details style="margin-top:14px"><summary>＋ 自分のミッションを作る</summary>
+  <div class="form"><input id="ntName" placeholder="例：志望動機を声に出して読む" maxlength="30">
+  <div class="r2"><select id="ntCat">${Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${k===curCat?'selected':''}>${v.icon} ${v.name}</option>`).join('')}</select>
+  <select id="ntXp"><option value="5">+5</option><option value="10">+10</option><option value="15" selected>+15</option><option value="20">+20</option><option value="30">+30</option><option value="50">+50</option></select></div>
+  <button class="btn" data-act="addTask">追加する</button></div></details>`;
+}
+
+/* ========= カレンダー ========= */
+function calView(){
+  const now=new Date();if(calY==null){calY=now.getFullYear();calM=now.getMonth()}
+  if(!calSel)calSel=today();
+  const sk=streakInfo();
+  let h=header();
+  h+=`<button class="addbtn" data-act="weekCard" style="background:linear-gradient(135deg,#2f7cf6,#7fb0ff);box-shadow:0 5px 0 #1c5bc4"><span>📊</span> 今週のふり返りカード</button>`;
+  h+=`<div class="card" style="margin-top:12px"><div class="stats">
+  <div><b>🔥${sk.cur}</b><span class="small">いま連続</span></div>
+  <div><b>👑${sk.best}</b><span class="small">最高連続</span></div>
+  <div><b>📅${sk.total}</b><span class="small">がんばった日</span></div></div></div>`;
+  const first=new Date(calY,calM,1).getDay(),days=new Date(calY,calM+1,0).getDate();
+  let monthXp=0,monthDays=0;
+  let g='日月火水木金土'.split('').map(w=>`<div class="h">${w}</div>`).join('');
+  for(let i=0;i<first;i++)g+='<div class="cday blank"></div>';
+  for(let dd=1;dd<=days;dd++){const k=ymd(new Date(calY,calM,dd)),v=S.days[k];
+    if(v&&v.n){monthXp+=v.xp;monthDays++}
+    const lv=!v||!v.n?0:v.xp>=DAY_GOAL?4:v.xp>=60?3:v.xp>=30?2:1;
+    g+=`<button class="cday l${lv} ${k===today()?'today':''} ${k===calSel?'sel':''}" data-act="calDay" data-k="${k}">${dd}${v&&v.n?`<i>${v.xp>=DAY_GOAL?'👑':v.n+'こ'}</i>`:''}</button>`}
+  h+=`<div class="card"><div class="calhd"><button class="calnav" data-act="calPrev">‹</button><b>${calY}年${calM+1}月</b><button class="calnav" data-act="calNext">›</button></div>
+  <div class="cal">${g}</div>
+  <div class="legend">少<span style="background:#f6ede5"></span><span style="background:#ffe3d3"></span><span style="background:#ffc3a3"></span><span style="background:#ff9a6b"></span><span style="background:#ffc94a"></span>多（👑=100XP）</div>
+  <div class="small" style="margin-top:6px">この月：<b>${monthDays}日</b>がんばって <b>${monthXp}XP</b></div></div>`;
+  // 選んだ日
+  const dt=new Date(calSel+'T00:00'),v=S.days[calSel],list=S.log.filter(e=>e.day===calSel);
+  h+=`<div class="card"><div class="row"><h2 class="sp" style="margin:0">📝 ${dt.getMonth()+1}月${dt.getDate()}日（${'日月火水木金土'[dt.getDay()]}）</h2>${v&&v.n?`<b style="color:var(--main)">${v.n}こ・${v.xp}XP</b>`:''}</div>`;
+  if(!list.length)h+=`<div class="empty">${v&&v.n?'記録の詳細は古くて残っていません':'この日の記録はないよ'}</div>`;
+  else h+='<ul class="log">'+list.map(e=>`<li><span>${e.cat?CATS[e.cat].icon:'✨'}</span><span>${esc(e.label)}</span><span class="xp">+${e.xp}</span><button data-act="delLog" data-id="${e.id}" aria-label="消す">✕</button></li>`).join('')+'</ul>';
+  h+=`</div><div class="card"><h2>💾 バックアップ</h2>
+  <p class="small" style="margin:0 0 10px">記録はこの端末のブラウザに保存されます。機種変更やブラウザのデータ削除で消えるので、ときどき書き出しておくと安心。</p>
+  <div class="row"><button class="btn sm ghost sp" data-act="export">書き出す（コピー）</button><button class="btn sm ghost sp" data-act="import">読み込む</button></div>
+  <button class="small" data-act="reset" style="margin-top:14px;text-decoration:underline">はじめからやり直す</button></div>`;
+  return h;
+}
+
+/* ========= 面接ノート ========= */
+function noteView(){
+  let h=header()+`<div class="seg"><button class="${noteTab==='mind'?'on':''}" data-act="noteTab" data-k="mind">🧠 意識することリスト</button><button class="${noteTab==='fb'?'on':''}" data-act="noteTab" data-k="fb">📝 面接ふり返り</button></div>`;
+  if(noteTab==='mind'){
+    h+=`<button class="addbtn" data-act="preCheck" style="background:linear-gradient(135deg,#ea8300,#ffb347);box-shadow:0 5px 0 #b86500"><span>▶</span> 面接前チェックをはじめる</button>
+    <div class="card" style="margin-top:12px"><h2>🧠 意識することリスト（${S.mind.length}）</h2>
+    ${S.mind.length?S.mind.map((m,i)=>`<div class="mind"><span class="no">${i+1}</span><span class="sp">${esc(m.text)}</span><button data-act="delMind" data-id="${m.id}" aria-label="消す">✕</button></div>`).join(''):'<div class="empty">まだないよ。下から追加してね</div>'}
+    <div class="row" style="margin-top:12px"><input id="mindIn" placeholder="例：最初の一言は大きな声で" maxlength="40"><button class="btn sm" data-act="addMind" style="white-space:nowrap">追加</button></div>
+    <p class="small" style="margin:10px 0 0">面接のふり返りで書いた「次に改善したいこと」も、ここに送れるよ。</p></div>`;
+  }else{
+    h+=`<button class="addbtn" data-act="openFb"><span>＋</span> 面接をふり返る（+25XP）</button>`;
+    // よく聞かれた質問
+    const qc={};S.fbs.forEach(f=>(f.qs||'').split('\n').map(s=>s.trim()).filter(Boolean).forEach(q=>qc[q]=(qc[q]||0)+1));
+    const qs=Object.entries(qc).sort((a,b)=>b[1]-a[1]).slice(0,10);
+    h+=`<div class="card" style="margin-top:12px"><h2>❓ よく聞かれた質問</h2>${qs.length?qs.map(([q,n])=>`<div class="qrow"><span class="sp">${esc(q)}</span><b>${n}回</b></div>`).join(''):'<div class="empty small">ふり返りで「聞かれた質問」を書くと、ここに集まるよ</div>'}</div>`;
+    h+=`<div class="card"><h2>📝 これまでのふり返り（${S.fbs.length}）</h2>`;
+    if(!S.fbs.length)h+=`<div class="empty small">面接が終わったら、忘れないうちに記録しよう。<br>次の面接がぐっと楽になるよ。</div>`;
+    for(const f of S.fbs){
+      h+=`<details class="fb"><summary><div class="row"><b class="sp">${esc(f.co||'（会社名なし）')}</b><span>${'★'.repeat(f.stars||0)}<span style="opacity:.25">${'★'.repeat(5-(f.stars||0))}</span></span></div>
+      <div class="small">${esc(f.date)}・${esc(f.stage)}</div></summary>
+      ${f.qs?`<div class="k">❓ 聞かれた質問</div><div class="v">${esc(f.qs)}</div>`:''}
+      ${f.good?`<div class="k">👍 うまくいったこと</div><div class="v">${esc(f.good)}</div>`:''}
+      ${f.bad?`<div class="k">🔧 次に改善したいこと</div><div class="v">${esc(f.bad)}</div>`:''}
+      ${f.memo?`<div class="k">📎 メモ</div><div class="v">${esc(f.memo)}</div>`:''}
+      <div class="row" style="margin-top:12px">${f.bad?`<button class="btn sm ghost sp" data-act="fbToMind" data-id="${f.id}">🧠 改善点をリストへ</button>`:'<span class="sp"></span>'}<button class="btn sm ghost" data-act="delFb" data-id="${f.id}">消す</button></div></details>`;
+    }
+    h+=`</div>`;
+  }
+  return h;
+}
+function fbSheet(){
+  return`<div class="grip"></div><div class="row" style="margin-bottom:4px"><h2 class="sp" style="margin:0">📝 面接ふり返り</h2><button class="btn sm ghost" data-act="closeSheet">とじる</button></div>
+  <div class="label">会社名</div><input id="fbCo" list="coList" placeholder="例：〇〇株式会社" maxlength="30"><datalist id="coList">${S.cos.map(c=>`<option value="${esc(c.name)}">`).join('')}</datalist>
+  <div class="r2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><div class="label">日付</div><input id="fbDate" type="date" value="${today()}"></div>
+  <div><div class="label">段階</div><select id="fbStage"><option>一次面接</option><option>二次面接</option><option>最終面接</option><option>グループ面接</option><option>GD</option><option>カジュアル面談</option><option>その他</option></select></div></div>
+  <div class="label">手ごたえ</div><div class="starsin">${[1,2,3,4,5].map(n=>`<button data-act="fbStar" data-n="${n}" class="${n<=3?'on':''}">⭐</button>`).join('')}</div><input type="hidden" id="fbStars" value="3">
+  <div class="label">❓ 聞かれた質問（1行に1つ）</div><textarea id="fbQs" placeholder="自己紹介をしてください&#10;学生時代に力を入れたことは？&#10;なぜ当社なのですか？"></textarea>
+  <div class="label">👍 うまくいったこと</div><textarea id="fbGood" placeholder="例：ガクチカは結論から話せた"></textarea>
+  <div class="label">🔧 次に改善したいこと（1行に1つ）</div><textarea id="fbBad" placeholder="例：志望動機が長くなった&#10;逆質問が1つしかなかった"></textarea>
+  <label class="row" style="margin-top:8px;font-size:14px;font-weight:800"><input type="checkbox" id="fbToMind" checked style="width:auto"> 改善したいことを「意識することリスト」に追加</label>
+  <div class="label">📎 メモ</div><textarea id="fbMemo" placeholder="面接官の雰囲気、次の選考の連絡など"></textarea>
+  <button class="btn wide" data-act="saveFb" style="margin-top:16px">保存する（+25XP）</button>`;
+}
+let checkSet=new Set();
+function renderCheck(){
+  const all=S.mind.length,n=checkSet.size,done=all&&n>=all;
+  modal(`<h3>🎤 面接前チェック</h3><p style="margin:0 0 6px">1つずつ声に出して、タップしていこう</p>
+  <div class="bar g" style="margin:8px 0"><i style="width:${all?n/all*100:0}%"></i></div>
+  ${S.mind.map(m=>`<button class="ckrow ${checkSet.has(m.id)?'on':''}" data-act="ckToggle" data-id="${m.id}"><span class="chk">${checkSet.has(m.id)?'✓':''}</span><span class="sp">${esc(m.text)}</span></button>`).join('')}
+  ${done?`<div style="font-size:44px;margin-top:14px">💪</div><h3>準備OK！いってらっしゃい</h3><button class="btn wide" data-act="ckDone">いってきます（+10XP）</button>`
+    :`<button class="btn ghost wide" data-act="close" style="margin-top:14px">あとで</button>`}`);
+}
+
+/* ========= 内定の木 ========= */
+const GROW=[[0,'たね','まだ土の中。最初の1つで芽が出るよ'],[1,'芽','芽が出た！ここから全部はじまる'],[5,'若葉','葉っぱが増えてきた。ちゃんと根づいてる'],[15,'若木','細いけど、しっかり自分で立ってる'],[40,'木','もう立派な木。少しの風じゃ折れない'],[80,'大きな木','こんなに葉っぱがある。ぜんぶきみがやったこと'],[150,'森のぬし','見上げるほどの木になった。おつかれさま']];
+function treeSVG(acts,flowers,fruits){
+  let s=`<svg viewBox="0 0 300 250" width="100%" style="max-width:360px;display:block;margin:0 auto">
+  <ellipse cx="150" cy="232" rx="125" ry="15" fill="#efe3d1"/><ellipse cx="150" cy="229" rx="80" ry="9" fill="#dccbb0"/>`;
+  if(acts===0){s+=`<ellipse cx="150" cy="224" rx="9" ry="6.5" fill="#a0703c"/><path d="M146 221 q4 -3 8 0" stroke="#c99a62" stroke-width="2" fill="none"/>`}
+  else if(acts<5){const h=16+acts*7,t=228-h,l=7+acts*2;
+    s+=`<path d="M150 228 Q147 ${228-h/2} 150 ${t}" stroke="#5fb85a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="${150-l}" cy="${t}" rx="${l}" ry="${l*.5}" fill="#7ccc6b" transform="rotate(-25 ${150-l} ${t})"/>
+    <ellipse cx="${150+l}" cy="${t-3}" rx="${l}" ry="${l*.5}" fill="#5fb85a" transform="rotate(25 ${150+l} ${t-3})"/>`}
+  else{
+    const g=Math.min(1,Math.sqrt((acts-5)/145));
+    const th=40+50*g,tw=8+16*g,top=228-th,r=34+46*g,cy=top-r*.3;
+    s+=`<path d="M${150-tw/2} 230 Q${150-tw/3} ${top+30} ${150-tw/4} ${top} L${150+tw/4} ${top} Q${150+tw/3} ${top+30} ${150+tw/2} 230Z" fill="#9a6a3f"/>`;
+    s+=`<path d="M150 ${top+th*.45} L${150-r*.55} ${cy+r*.2} M150 ${top+th*.3} L${150+r*.55} ${cy+r*.15}" stroke="#9a6a3f" stroke-width="${3+4*g}" stroke-linecap="round"/>`;
+    const blobs=[[150,cy,r],[150-r*.75,cy+r*.25,r*.65],[150+r*.75,cy+r*.25,r*.65]];
+    s+=blobs.map(([x,y,rr])=>`<circle cx="${x}" cy="${y+3}" r="${rr}" fill="#6dbb63"/>`).join('')+blobs.map(([x,y,rr])=>`<circle cx="${x}" cy="${y}" r="${rr}" fill="#8fd48a"/>`).join('');
+    const pos=R=>{const b=blobs[Math.floor(R()*3)],a=R()*Math.PI*2,d=Math.sqrt(R())*b[2]*.88;return[b[0]+Math.cos(a)*d,b[1]+Math.sin(a)*d]};
+    const R=rng(7),cols=['#5fb85a','#7ccc6b','#4aa64f','#a6dc8a','#6fc36a'];
+    for(let i=0;i<Math.min(acts,170);i++){const[x,y]=pos(R);s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="5.5" ry="3.2" fill="${cols[i%5]}" transform="rotate(${Math.floor(R()*180)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}
+    const R2=rng(99);for(let i=0;i<Math.min(flowers,45);i++){const[x,y]=pos(R2);s+=flowerSVG(+x.toFixed(1),+y.toFixed(1),.9+g*.3)}
+    const fx=[[150,cy+r*.55],[150-r*.8,cy+r*.55],[150+r*.8,cy+r*.5],[150-r*.3,cy+r*.1],[150+r*.35,cy-r*.2]];
+    for(let i=0;i<Math.min(fruits,5);i++){const[x,y]=fx[i];s+=`<path d="M${x} ${y-10} l0 -6" stroke="#7a5230" stroke-width="2"/><circle cx="${x}" cy="${y}" r="12" fill="#ffc93c" stroke="#e0a400" stroke-width="2"/><circle cx="${x-4}" cy="${y-4}" r="3.5" fill="#fff6c8"/>`}
+  }
+  return s+'</svg>';
+}
+function treeView(){
+  const acts=Object.values(S.days).reduce((a,d)=>a+d.n,0);
+  const flowers=S.log.filter(e=>e.type==='bonus'||e.type==='co').length, fruits=S.cos.filter(c=>c.stage>=7).length;
+  const gi=GROW.filter(([a])=>acts>=a).length-1,gn=GROW[gi+1];
+  const m=activeMon();
+  let h=header();
+  h+=`<div class="card" style="background:linear-gradient(#dff1ff,#fff 70%)"><h2>🌳 内定の木</h2>
+  <div style="position:relative">${treeSVG(acts,flowers,fruits)}
+  ${m?`<div style="position:absolute;right:2%;bottom:0" class="here">${monOf(m,76)}</div>`:''}</div>
+  <div style="text-align:center;margin-top:6px"><div class="monname">${fruits?'🌟 実がなった！':GROW[gi][1]}</div>
+  <div class="small" style="margin-top:4px">${fruits?'内定の実。ここまで育てたのは、ぜんぶきみだよ。':GROW[gi][2]}</div>
+  ${gn?`<div class="small" style="margin-top:4px">あと${gn[0]-acts}回やると「${gn[1]}」に育つよ</div>`:''}</div>
+  <p class="small" style="margin:12px 0 0">やったこと1つで葉っぱが1枚。100XP達成の日と、選考が進んだときは花がさく。木は<b>大きくなるだけで、小さくはならない</b>よ。</p></div>`;
+  h+=`<div class="card"><h2>🏢 会社メモ</h2>
+  <div class="row"><input id="coName" placeholder="会社名を入れて登録" maxlength="30"><button class="btn sm" data-act="addCo" style="white-space:nowrap">登録</button></div>`;
+  if(!S.cos.length)h+=`<div class="empty small">使っても使わなくてもOK。<br>選考が進んだら押すと、木に花がさくよ。</div>`;
+  const sorted=[...S.cos].sort((a,b)=>a.end-b.end);
+  for(const c of sorted){
+    const win=c.stage>=7;
+    h+=`<div class="co ${c.end?'end':''} ${win?'win':''}"><div class="row"><b class="sp">${esc(c.name)}</b>
+    <span class="stagetag">${c.end?'おつかれさま':win?'🌟 内定':STAGES[c.stage]}</span>
+    <button class="small" data-act="delCo" data-id="${c.id}" style="padding:2px 4px">✕</button></div>
+    ${!c.end&&!win?`<div class="row" style="margin-top:10px"><button class="btn sm green sp" data-act="adv" data-id="${c.id}">🌸「${STAGES[c.stage+1]}」に進んだ</button>
+    <button class="btn sm ghost" data-act="end" data-id="${c.id}">お見送り</button></div>`:''}</div>`;
+  }
+  h+=`</div>`;
+  return h;
+}
+
+/* ========= 実績・隠しモンスター ========= */
+function totalActs(){return Object.values(S.days).reduce((a,d)=>a+d.n,0)}
+function maxDay(){return Math.max(0,...Object.values(S.days).map(d=>d.xp))}
+const ct=id=>S.cnt.t[id]||0, cc=c=>S.cnt.c[c]||0;
+const BADGES=[
+  {id:'first',ic:'👣',name:'はじめの一歩',desc:'はじめて記録した',ok:()=>totalActs()>=1},
+  {id:'r10',ic:'🔟',name:'10回やった',desc:'記録を10回',ok:()=>totalActs()>=10},
+  {id:'r50',ic:'🎯',name:'50回やった',desc:'記録を50回',ok:()=>totalActs()>=50},
+  {id:'r100',ic:'💯',name:'100回やった',desc:'記録を100回',ok:()=>totalActs()>=100},
+  {id:'s3',ic:'🔥',name:'三日坊主こえ',desc:'3日連続で記録',ok:()=>streakInfo().best>=3},
+  {id:'s7',ic:'🔥',name:'1週間つづいた',desc:'7日連続で記録',ok:()=>streakInfo().best>=7},
+  {id:'s30',ic:'🌋',name:'1か月つづいた',desc:'30日連続で記録',ok:()=>streakInfo().best>=30},
+  {id:'d100',ic:'👑',name:'100XPの日',desc:'1日に100XP',ok:()=>maxDay()>=100},
+  {id:'d200',ic:'💎',name:'200XPの日',desc:'1日に200XP',ok:()=>maxDay()>=200},
+  {id:'pk3',ic:'⚡',name:'ピックアップ制覇',desc:'1日のピックアップを3つ全部',ok:()=>!!S.mis&&S.mis.pick.every(pickDone)},
+  {id:'es1',ic:'📮',name:'はじめてのES提出',desc:'ESを1社提出',ok:()=>ct('e2')>=1},
+  {id:'es10',ic:'📬',name:'ES10社提出',desc:'ESを10社提出',ok:()=>ct('e2')>=10},
+  {id:'int1',ic:'🎤',name:'はじめての面接',desc:'面接を1回受けた',ok:()=>ct('m2')>=1},
+  {id:'int10',ic:'🎙️',name:'面接10回',desc:'面接を10回受けた',ok:()=>ct('m2')>=10},
+  {id:'fb1',ic:'📝',name:'ふり返りの人',desc:'面接ふり返りを書いた',ok:()=>S.fbs.length>=1},
+  {id:'fb5',ic:'📚',name:'ふり返りマスター',desc:'ふり返りを5回',ok:()=>S.fbs.length>=5},
+  {id:'chk',ic:'✅',name:'準備万端',desc:'面接前チェックを完了',ok:()=>ct('m5')>=1},
+  {id:'test20',ic:'🧮',name:'テスト職人',desc:'Webテスト対策を20回',ok:()=>cc('test')>=20},
+  {id:'kig20',ic:'🔍',name:'企業ウォッチャー',desc:'企業研究を20回',ok:()=>cc('kigyo')>=20},
+  {id:'jib10',ic:'🪞',name:'自分を知る人',desc:'自己分析を10回',ok:()=>cc('jibun')>=10},
+  {id:'es20',ic:'✏️',name:'書きまくり',desc:'ES・書類を20回',ok:()=>cc('es')>=20},
+  {id:'ev5',ic:'🏃',name:'行動派',desc:'説明会・インターンを5回',ok:()=>cc('event')>=5},
+  {id:'rest10',ic:'🛌',name:'休み上手',desc:'「休む」を10回記録',ok:()=>cc('rest')>=10},
+  {id:'morning',ic:'🌅',name:'朝活の人',desc:'朝4〜8時に5回記録',ok:()=>S.cnt.morning>=5},
+  {id:'night',ic:'🌙',name:'夜ふかし戦士',desc:'22時以降に5回記録',ok:()=>S.cnt.night>=5},
+  {id:'evo1',ic:'✨',name:'はじめての進化',desc:'仲間が進化した',ok:()=>Object.entries(S.seen).some(([k,v])=>!SPECIES[k].legend&&v>=1)},
+  {id:'evo2',ic:'🌟',name:'最終進化',desc:'仲間が最終進化した',ok:()=>Object.entries(S.seen).some(([k,v])=>!SPECIES[k].legend&&v>=2)},
+  {id:'mon3',ic:'🐾',name:'にぎやか',desc:'仲間が3匹',ok:()=>S.mons.length>=3},
+  {id:'shiny',ic:'🌈',name:'色ちがい発見',desc:'色ちがいに出会った',ok:()=>S.mons.some(m=>m.shiny)},
+  {id:'hidden',ic:'🔮',name:'ひみつの出会い',desc:'隠しモンスターに出会った',ok:()=>S.mons.some(m=>SPECIES[m.sp].hidden)},
+  {id:'exp1',ic:'🗺️',name:'はじめての遠征',desc:'遠征から帰ってきた',ok:()=>(S.expDone||0)>=1},
+  {id:'expstar',ic:'🌌',name:'星の神殿へ',desc:'いちばん遠い遠征から帰還',ok:()=>!!S.expStar},
+  {id:'naitei',ic:'🏆',name:'内定！',desc:'内定をつかんだ',ok:()=>S.cos.some(c=>c.stage>=7)},
+];
+function checkAll(){
+  const nb=[];
+  for(const b of BADGES){if(!S.badges[b.id]&&b.ok()){S.badges[b.id]=today();nb.push(b)}}
+  if(nb.length){save();nb.forEach(b=>toast(`🏅 実績解除！${b.ic} ${b.name}`));confetti(30);snd('up')}
+  S.hidGiven=S.hidGiven||{};
+  const sk=streakInfo();
+  const hid=[['yofukashi',S.cnt.night>=5],['asaneko',S.cnt.morning>=5],['homura',sk.cur>=14]].find(([sp,c])=>c&&!S.hidGiven[sp]&&!S.mons.some(m=>m.sp===sp));
+  if(hid){S.hidGiven[hid[0]]=1;save();setTimeout(()=>giveHidden(hid[0]),1800)}
+}
+function giveHidden(sp){
+  if(S.mons.some(m=>m.sp===sp))return;
+  const m={id:S.nextId++,sp,xp:0,shiny:Math.random()<.05,born:today(),nick:null};
+  S.mons.push(m);markSeen(sp,0);save();render();
+  modal(`<div class="small">🔮 どこからか、ひみつのたまごが…！</div><h3>${esc(SPECIES[sp].names[0])} があらわれた！</h3>
+  <div class="flash">${monSVG(sp,0,m.shiny,190)}</div><p>${esc(SPECIES[sp].desc)}</p>
+  <button class="btn ghost" data-act="setActive" data-id="${m.id}" style="margin-right:6px">相棒にする</button><button class="btn" data-act="close">よろしく！</button>`);
+  confetti(80);snd('box');setTimeout(checkAll,600);
+}
+
+/* ========= 遠征 ========= */
+const DESTS=[
+  {id:'forest',ic:'🌲',name:'近くの森',need:60,acc:.3},
+  {id:'sea',ic:'🌊',name:'海辺の町',need:150,acc:.5},
+  {id:'snow',ic:'🏔️',name:'雪の山',need:300,acc:.75},
+  {id:'star',ic:'🌌',name:'星の神殿',need:600,acc:1},
+];
+const SOUV={forest:'🍄 森のきのこ',sea:'🐚 きれいな貝がら',snow:'❄️ 雪の結晶',star:'⭐ 星のかけら'};
+let dexTab='dress',expPick=null,expDest='forest';
+function expKey(){return S.exp?S.exp.start+'_'+S.exp.mon:null}
+function expMon(){return S.exp?S.mons.find(m=>m.id===S.exp.mon):null}
+function expGo(){
+  const m=S.mons.find(x=>x.id===expPick),d=DESTS.find(x=>x.id===expDest);
+  if(!m||m.id===S.active||!d)return toast('遠征に出す仲間を選んでね');
+  S.exp={mon:m.id,dest:d.id,need:d.need,prog:0,start:Date.now()};save();render();snd('up');confetti(20);
+  toast(`🚩 ${monName(m)} が${d.name}へ出発！`);
+}
+function expBack(){
+  const E=S.exp;if(!E||E.prog<E.need)return;
+  const m=expMon(),d=DESTS.find(x=>x.id===E.dest);const items=[SOUV[d.id]+' をもってきた'];
+  if(m){const b=stageOf(m),gain=Math.round(d.need*.8);m.xp+=gain;items.push(`✨ ${monName(m)}に経験値 +${gain}`);const af=stageOf(m);if(af>b){markSeen(m.sp,af);items.push(`🌟 旅先で ${monName(m)} に進化した！`)}}
+  const un=Object.keys(ACC).filter(k=>!S.items[k]);
+  if(un.length&&Math.random()<d.acc){const a=pick(un);S.items[a]=true;items.push(`${ACC[a].icon} ${ACC[a].name} をひろった！`)}
+  const egg=Math.round(d.need*.25);S.egg.p+=egg;items.push(`🥚 たまごが +${egg} あたたまった`);
+  S.expDone=(S.expDone||0)+1;if(d.id==='star')S.expStar=true;
+  S.exp=null;save();render();
+  modal(`<div class="small">${d.ic} ${d.name}から</div><h3>おかえり！</h3>${m?`<div class="flash">${monOf(m,150)}</div>`:''}
+  <div style="text-align:left;background:var(--soft);border-radius:14px;padding:12px 14px;margin:10px 0 16px;font-weight:800;line-height:1.9">${items.map(esc).join('<br>')}</div>
+  <button class="btn" data-act="close">おつかれさま！</button>`);
+  confetti(50);snd('box');checkAll();
+}
+
+/* ========= 今週のふり返りカード ========= */
+let weekSel=null;
+function weekStart(k){const d=new Date(k+'T00:00');return addDays(k,-((d.getDay()+6)%7))}
+function weekStats(ws){
+  const ks=[...Array(7)].map((_,i)=>addDays(ws,i)),end=ks[6];
+  const xp=ks.reduce((a,k)=>a+(S.days[k]?S.days[k].xp:0),0),days=ks.filter(k=>S.days[k]&&S.days[k].n>0).length,n=ks.reduce((a,k)=>a+(S.days[k]?S.days[k].n:0),0);
+  const L=S.log.filter(e=>e.day>=ws&&e.day<=end&&isAction(e));
+  const cats={};L.forEach(e=>{if(e.cat)cats[e.cat]=(cats[e.cat]||0)+1});
+  const tc={};L.forEach(e=>{const k=e.label.replace(/（2倍）$/,'');tc[k]=(tc[k]||0)+1});
+  const mvp=Object.entries(tc).sort((a,b)=>b[1]-a[1])[0];
+  const pws=addDays(ws,-7),pxp=[...Array(7)].reduce((a,_,i)=>{const d=S.days[addDays(pws,i)];return a+(d?d.xp:0)},0);
+  const badges=Object.values(S.badges).filter(d=>d>=ws&&d<=end).length;
+  return{ws,end,ks,xp,days,n,cats,mvp,pxp,badges};
+}
+function weekComment(W){
+  const up=W.xp>W.pxp&&W.pxp>0?'先週超え！':'';
+  if(W.days>=6)return up+'ほぼ毎日やってる…！もう習慣になってるね';
+  if(W.days>=4)return up+'いいペース！この調子でいこ';
+  if(W.days>=2)return up+'ちゃんと動けてる。次の週は+1日をめざそ';
+  if(W.n>0)return'0じゃないのがえらい。小さく続けよう';
+  return'この週はおやすみ。休むのも大事だよ';
+}
+function weekHTML(W){
+  const f=k=>{const d=new Date(k+'T00:00');return`${d.getMonth()+1}/${d.getDate()}`};
+  const diff=W.xp-W.pxp,m=activeMon(),isCur=W.ws===weekStart(today());
+  const top=Object.entries(W.cats).sort((a,b)=>b[1]-a[1]).slice(0,4),mx=top.length?top[0][1]:1;
+  return`<div class="small">${f(W.ws)}〜${f(W.end)}</div><h3>📊 ${isCur?'今週':'この週'}のきみ</h3>
+  ${m?monOf(m,110,'mon'):''}
+  <div style="font-size:46px;font-weight:900;color:var(--main);line-height:1">${W.xp}<span style="font-size:18px">XP</span></div>
+  <div class="small" style="font-weight:800;color:${diff>=0?'var(--ok)':'var(--sub)'}">${W.pxp||W.xp?(diff>=0?`先週より ▲${diff}XP`:`先週より ▼${-diff}XP`):''}</div>
+  <div class="week" style="margin:12px 0">${W.ks.map(k=>{const d=S.days[k],on=d&&d.n>0;return`<div><div class="wd">${'日月火水木金土'[new Date(k+'T00:00').getDay()]}</div><div class="wc ${on?(d.xp>=DAY_GOAL?'gold':'on'):''}">${on?'🔥':''}</div></div>`}).join('')}</div>
+  <div class="stats" style="margin-bottom:12px"><div><b>${W.n}</b><span class="small">記録</span></div><div><b>${W.days}/7</b><span class="small">やった日</span></div><div><b>${W.badges}</b><span class="small">実績</span></div></div>
+  ${top.length?`<div style="text-align:left">${top.map(([c,n])=>`<div class="row" style="margin-top:7px;font-size:13px;font-weight:800;gap:8px"><span style="width:118px;white-space:nowrap">${CATS[c].icon} ${CATS[c].name}</span><div class="sp bar"><i style="width:${n/mx*100}%;background:${CATS[c].col}"></i></div><span style="width:22px;text-align:right">${n}</span></div>`).join('')}</div>`:''}
+  ${W.mvp?`<p style="margin:14px 0 4px">🏆 MVPの行動<br><b style="color:var(--ink)">${esc(W.mvp[0])}</b> ×${W.mvp[1]}</p>`:''}
+  <div style="background:var(--soft);border-radius:14px;padding:10px 12px;margin:10px 0 14px;font-weight:800">💬 ${esc(weekComment(W))}</div>
+  <div class="row"><button class="btn sm ghost" data-act="weekPrev">‹ 前の週</button><span class="sp"></span>${isCur?'':'<button class="btn sm ghost" data-act="weekNext">次の週 ›</button>'}</div>
+  <div class="row" style="margin-top:10px"><button class="btn ghost sp" data-act="close">とじる</button><button class="btn sp" data-act="weekImg">📸 画像にする</button></div>
+  <div id="wimg"></div>`;
+}
+function showWeek(ws){weekSel=ws;modal(weekHTML(weekStats(ws)));$('#mbox').scrollTop=0}
+function rr(g,x,y,w,h,r,fill){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();g.fillStyle=fill;g.fill()}
+async function weekImage(W){
+  const c=document.createElement('canvas');c.width=720;c.height=960;const g=c.getContext('2d');
+  const F='"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif';
+  const bg=g.createLinearGradient(0,0,0,960);bg.addColorStop(0,'#ff7a45');bg.addColorStop(1,'#ffc15e');g.fillStyle=bg;g.fillRect(0,0,720,960);
+  rr(g,32,32,656,860,40,'#fff');
+  const f=k=>{const d=new Date(k+'T00:00');return`${d.getMonth()+1}/${d.getDate()}`};
+  g.textAlign='center';g.fillStyle='#6b5e56';g.font=`800 28px ${F}`;g.fillText(`${f(W.ws)} 〜 ${f(W.end)}`,360,92);
+  g.fillStyle='#2a211d';g.font=`900 52px ${F}`;g.fillText('今週のきみ',360,155);
+  const m=activeMon();
+  if(m){try{const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(monOf(m,400));await img.decode();g.drawImage(img,265,170,190,190)}catch(e){}}
+  g.fillStyle='#ff7a45';g.font=`900 104px ${F}`;g.fillText(`${W.xp}XP`,360,470);
+  const diff=W.xp-W.pxp;g.font=`800 28px ${F}`;g.fillStyle=diff>=0?'#22b07d':'#6b5e56';
+  if(W.pxp||W.xp)g.fillText(diff>=0?`先週より ▲${diff}XP`:`先週より ▼${-diff}XP`,360,515);
+  W.ks.forEach((k,i)=>{const x=360+(i-3)*78,y=592,d=S.days[k],on=d&&d.n>0;
+    g.fillStyle='#6b5e56';g.font=`800 20px ${F}`;g.fillText('日月火水木金土'[new Date(k+'T00:00').getDay()],x,y-40);
+    g.beginPath();g.arc(x,y,28,0,Math.PI*2);g.fillStyle=on?(d.xp>=DAY_GOAL?'#ffc23d':'#ff8a4d'):'#f1e2d6';g.fill();
+    if(on){g.font=`28px ${F}`;g.fillText('🔥',x,y+10)}});
+  g.fillStyle='#2a211d';g.font=`900 30px ${F}`;g.fillText(`記録 ${W.n}回 ・ ${W.days}/7日 ・ 実績 ${W.badges}`,360,676);
+  const top=Object.entries(W.cats).sort((a,b)=>b[1]-a[1]).slice(0,3),mx=top.length?top[0][1]:1;
+  top.forEach(([cat,n],i)=>{const y=712+i*46;g.textAlign='left';g.fillStyle='#2a211d';g.font=`800 22px ${F}`;g.fillText(`${CATS[cat].icon} ${CATS[cat].name}`,76,y+22);
+    rr(g,340,y+3,280,24,12,'#f1e2d6');rr(g,340,y+3,Math.max(24,280*n/mx),24,12,CATS[cat].col);g.textAlign='right';g.fillText(String(n),660,y+22)});
+  g.textAlign='center';
+  if(W.mvp){g.fillStyle='#6b5e56';g.font=`800 24px ${F}`;let t=`🏆 MVP：${W.mvp[0]} ×${W.mvp[1]}`;if(t.length>30)t=t.slice(0,29)+'…';g.fillText(t,360,868)}
+  g.fillStyle='#fff';g.font=`900 26px ${F}`;g.fillText('シューモン｜就活モンスター',360,936);
+  return c.toDataURL('image/png');
+}
+
+/* ========= なかまタブ ========= */
+function dexView(){
+  let h=header()+`<div class="seg">${[['exp','🗺️ 遠征'],['dress','👒 なかま'],['badge','🏅 実績'],['dex','📖 ずかん']].map(([k,n])=>`<button class="${dexTab===k?'on':''}" data-act="dexTab" data-k="${k}">${n}</button>`).join('')}</div>`;
+  return h+(dexTab==='exp'?expView():dexTab==='badge'?badgeView():dexTab==='dex'?zukanView():dressView());
+}
+function expView(){
+  const E=S.exp;
+  if(E){const m=expMon(),d=DESTS.find(x=>x.id===E.dest),done=E.prog>=E.need,pct=Math.min(100,E.prog/E.need*100);
+    return`<div class="card" style="text-align:center"><div class="small" style="font-weight:800">${d.ic} ${d.name}へ遠征中</div>
+    <div class="expscene"><div class="walker" style="left:${pct*.62}%">${m?monOf(m,96,'mon'):''}</div><div class="dest">${d.ic}</div></div>
+    <div class="bar" style="margin:12px 0 4px"><i style="width:${pct}%"></i></div>
+    <div class="small"><b>${E.prog}</b> / ${E.need}XP ・ きみが記録したXPのぶんだけ進むよ</div>
+    ${done?'<button class="btn wide" data-act="expBack" style="margin-top:12px;animation:glow 1.1s infinite">🎁 おかえり！おみやげを見る</button>':`<p class="small" style="margin:8px 0 0">${m?esc(monName(m)):''}は旅の途中。きみががんばるほど早く帰ってくるよ</p>`}</div>`}
+  const cand=S.mons.filter(m=>m.id!==S.active);
+  if(!cand.length)return`<div class="card"><h2>🗺️ 遠征</h2><div class="empty">仲間が2匹になったら、相棒じゃない子を遠征に出せるよ。<br>記録したXPのぶんだけ旅が進んで、<br>おみやげを持って帰ってくる！</div></div>`;
+  if(!cand.some(m=>m.id===expPick))expPick=cand[0].id;
+  return`<div class="card"><h2>🗺️ 遠征にでかける</h2><div class="label" style="margin-top:0">だれが行く？</div>
+  <div class="acc" style="margin-top:0">${cand.map(m=>`<button class="accb ${m.id===expPick?'on':''}" data-act="expPick" data-id="${m.id}" style="display:flex;align-items:center;gap:4px;padding:4px 10px 4px 4px">${monOf(m,40)}${esc(monName(m))}</button>`).join('')}</div>
+  <div class="label">どこへ？</div>${DESTS.map(d=>{const on=d.id===expDest;return`<button class="mbtn" style="--col:#2f7cf6;--bg:${on?'#ebf3ff':'#fff'};--sh:${on?'#8fb8ff':'#eadfd5'}" data-act="expDest" data-k="${d.id}"><span class="ic">${d.ic}</span><span class="lb">${d.name}<small>${d.need}XPぶんの道のり ・ アクセサリー${Math.round(d.acc*100)}%</small></span>${on?'<span class="go" style="animation:none">✓</span>':''}</button>`}).join('')}
+  <button class="addbtn" data-act="expGo" style="margin-top:16px"><span>🚩</span> 出発！</button>
+  <p class="small" style="margin:4px 0 0">相棒はお留守番。きみが記録したXPのぶんだけ旅が進むよ（相棒の経験値もいつも通り入るよ）</p></div>`;
+}
+function badgeView(){
+  const got=BADGES.filter(b=>S.badges[b.id]).length;
+  return`<div class="card"><div class="row"><h2 class="sp" style="margin:0">🏅 実績</h2><b>${got}/${BADGES.length}</b></div>
+  <div class="bar" style="margin:10px 0 14px"><i style="width:${got/BADGES.length*100}%"></i></div>
+  <div class="badges">${BADGES.map(b=>{const d=S.badges[b.id];return`<div class="bdg ${d?'':'no'}"><div class="bi">${d?b.ic:'🔒'}</div><b>${esc(b.name)}</b><span>${esc(b.desc)}</span>${d?`<i>${d.slice(5).replace('-','/')}</i>`:''}</div>`}).join('')}</div></div>`;
+}
+function zukanView(){
+  const keys=Object.keys(SPECIES);
+  const total=keys.reduce((a,k)=>a+(SPECIES[k].legend?1:3),0);
+  const got=keys.reduce((a,k)=>{const s=S.seen[k];if(s==null)return a;return a+(SPECIES[k].legend?1:s+1)},0);
+  let h=`<div class="card"><div class="row"><h2 class="sp" style="margin:0">📖 シューモンずかん</h2><b>${got}/${total}</b></div>
+  <div class="bar" style="margin:10px 0 14px"><i style="width:${got/total*100}%"></i></div><div class="dex">`;
+  for(const k of keys){const P=SPECIES[k];const forms=P.legend?[2]:[0,1,2];
+    for(const st of forms){const ok=S.seen[k]!=null&&(P.legend||S.seen[k]>=st);
+      const hint=ok||st>0?'':P.legend?'🏆内定で出る':P.hidden?P.hint:`${CATS[P.cat].icon}${CATS[P.cat].name}で出る`;
+      h+=`<div class="dexcell ${ok?'':'no'}">${monSVG(k,st,false,88)}<div>${ok?esc(P.names[st]):'？？？'}</div>${hint?`<div style="font-weight:600;font-size:11px;margin-top:2px;padding:0 2px">${esc(hint)}</div>`:''}</div>`}}
+  return h+`</div><p class="small" style="margin:10px 0 0">🔮 じつは、たまごからは生まれない「ひみつのモンスター」もいるらしい…</p></div>`;
+}
+function dressView(){
+  const am=activeMon(),owned=Object.keys(ACC).filter(k=>S.items[k]).length;
+  let h=`<div class="card"><div class="row"><h2 class="sp" style="margin:0">👒 きせかえ</h2><b>${owned}/${Object.keys(ACC).length}</b></div>`;
+  if(am)h+=`<div style="text-align:center;margin-top:10px">${monOf(am,150,'mon')}</div>
+  <div class="acc">${Object.entries(ACC).map(([k,v])=>S.items[k]?`<button class="accb ${am.acc===k?'on':''}" data-act="equip" data-k="${k}">${v.icon} ${v.name}</button>`:'<span class="accb no">🔒 ？？？</span>').join('')}</div>
+  <p class="small" style="margin:10px 0 0">宝箱・連続記録・遠征のおみやげで手に入るよ。もう一度タップで外せる。</p>`;
+  else h+=`<div class="empty">相棒が生まれたら、きせかえできるよ</div>`;
+  h+=`</div><div class="card"><h2>🐾 なかまたち（${S.mons.length}匹）</h2>`;
+  if(!S.mons.length)h+=`<div class="empty">まだいないよ。ホームで何か記録してみよう</div>`;
+  for(const m of S.mons){const L=lvInfo(m.xp),act=m.id===S.active,away=S.exp&&S.exp.mon===m.id;
+    h+=`<div class="mine ${act?'act':''}">${monOf(m,68)}
+    <div class="sp"><b>${esc(monName(m))}</b>${m.shiny?' <span class="shiny">✨</span>':''}<span class="lv">Lv${SPECIES[m.sp].legend?'★':L.lv}</span>
+    <div class="small">${away?'🗺️ 遠征中':m.born+' 生まれ'}</div></div>
+    ${act?'<span class="small"><b>相棒</b></span>':away?'':`<button class="btn sm ghost" data-act="setActive" data-id="${m.id}">相棒に</button>`}
+    <button class="small" data-act="rename" data-id="${m.id}" style="padding:4px">✏️</button></div>`}
+  return h+`<p class="small" style="margin:8px 0 0">経験値は「相棒」に入るよ。たまごは、最近よくやったジャンルの子が生まれやすい。たまに色ちがいも…？</p></div>`;
+}
+
+/* ========= 描画 ========= */
+const TABS=[['home','🏠','ホーム'],['cal','📅','カレンダー'],['note','🎤','面接ノート'],['tree','🌳','内定の木'],['dex','🐾','なかま']];
+function render(){
+  ensurePick();
+  const alertOn=(eggReady()&&S.mons.length)||(todayXp()>=DAY_GOAL&&!S.mis.box);
+  const V={home:homeView,cal:calView,note:noteView,tree:treeView,dex:dexView};
+  $('#app').innerHTML=V[tab]();
+  $('#nav').innerHTML=TABS.map(([k,i,n])=>`<button class="${k===tab?'on':''}" data-act="tab" data-tab="${k}"><span>${i}</span>${n}${k==='home'&&alertOn&&tab!=='home'?'<i class="badge">!</i>':''}</button>`).join('');
+  if(sheetMode==='tasks')renderSheet();
+  say=null;
+  // 週が変わって最初に開いたら、先週のふり返りカード
+  const ws=weekStart(today());
+  if(S.weekShown!==ws){S.weekShown=ws;save();const pw=addDays(ws,-7);if(weekStats(pw).n>0)setTimeout(()=>showWeek(pw),700)}
+}
+function renderSheet(){
+  $('#sbox').innerHTML=sheetMode==='fb'?fbSheet():tasksSheet();
+  const c=$('#sbox .chip.on'),w=$('#sbox .chips');if(c&&w)w.scrollLeft=c.offsetLeft-w.clientWidth/2+c.offsetWidth/2;
+}
+function openSheet(mode){sheetMode=mode;renderSheet();$('#sheet').classList.add('show');$('#sbox').scrollTop=0}
+function closeSheet(){sheetMode=null;$('#sheet').classList.remove('show')}
+
+/* ========= 操作 ========= */
+document.addEventListener('click',ev=>{
+  const el=ev.target.closest('[data-act]');if(!el)return;
+  const a=el.dataset.act,id=+el.dataset.id||el.dataset.id;
+  if(a==='tab'){tab=el.dataset.tab;closeSheet();render();scrollTo(0,0)}
+  else if(a==='cat'){curCat=el.dataset.cat;renderSheet()}
+  else if(a==='task'){const t=allTasks().find(x=>x.id===el.dataset.id);if(t)doTask(t,el)}
+  else if(a==='undoId')removeAction(id);
+  else if(a==='snackUndo'){const f=snackUndo;snackUndo=null;$('#snack').classList.remove('show');if(f){f();toast('↩ 元に戻しました')}}
+  else if(a==='askYes'){const f=pendingYes;pendingYes=null;closeModal();if(f)f()}
+  else if(a==='undoPick'){const e=S.log.find(x=>x.day===today()&&x.tid===el.dataset.id&&x.pick);if(e)ask(`「${e.label}」を取り消しますか？`,()=>removeAction(e.id),'取り消す')}
+  else if(a==='delLog'){const e=S.log.find(x=>x.id===id);if(e)ask(`「${e.label}」を消しますか？`,()=>removeAction(e.id))}
+  else if(a==='openSheet')openSheet('tasks');
+  else if(a==='closeSheet')closeSheet();
+  else if(a==='delTask'){ev.stopPropagation();const k=el.dataset.id;ask('このミッションを消しますか？',()=>{S.custom=S.custom.filter(x=>x.id!==k);save();renderSheet()})}
+  else if(a==='addTask'){const n=$('#ntName').value.trim();if(!n)return toast('ミッション名を入れてね');const c=$('#ntCat').value;S.custom.push({id:'c'+(S.nextId++),cat:c,name:n,xp:+$('#ntXp').value,custom:true});curCat=c;save();renderSheet();toast('追加しました')}
+  else if(a==='hatch')hatch();
+  else if(a==='openBox')openBox();
+  else if(a==='mute'){S.mute=!S.mute;save();render();if(!S.mute)snd('pop')}
+  else if(a==='equip'){const m=activeMon();if(!m)return;m.acc=m.acc===el.dataset.k?null:el.dataset.k;snd('pop');save();render()}
+  else if(a==='poke'){const t=today();if(S.pets.day!==t)S.pets={day:t,n:0};S.pets.n++;save();burst(el,pick(['💕','💗','✨']),5);snd('pet');say=pick(PET);hopNext=true;render()}
+  else if(a==='close')closeModal();
+  else if(a==='streakInfo'){const sk=streakInfo(),nx=STREAK_GIFTS.find(n=>n>sk.cur);
+    modal(`<div style="font-size:60px;line-height:1">🔥</div><h3>${sk.cur}日連続${sk.doneToday?'中！':''}</h3>
+    <div class="stats" style="margin:14px 0"><div><b>${sk.cur}</b><span class="small">いま</span></div><div><b>${sk.best}</b><span class="small">最高</span></div><div><b>${sk.total}</b><span class="small">合計の日数</span></div></div>
+    <p>${sk.doneToday?'今日の分はクリア済み！':sk.cur?`今日なにか1つ記録すると <b>${sk.cur+1}日連続</b>！`:'今日1つ記録したら、連続スタート！'}<br>${nx?`<b>${nx}日連続</b>でアクセサリーのごほうび（あと${nx-sk.cur}日）`:''}</p>
+    <button class="btn" data-act="close">OK</button>`)}
+  else if(a==='eggInfo'){const top=Object.entries(S.egg.counts).sort((a,b)=>b[1]-a[1])[0];
+    modal(`<h3>🥚 次のたまご</h3>${eggSVG(false,100)}<div class="bar" style="margin:12px 0 6px"><i style="width:${Math.min(100,S.egg.p/S.egg.need*100)}%"></i></div>
+    <p>あと <b>${S.egg.need-S.egg.p} XP</b> でかえるよ。${top?`<br>${CATS[top[0]].icon}${CATS[top[0]].name}の子が生まれそうな気配…`:''}</p><button class="btn" data-act="close">OK</button>`)}
+  // カレンダー
+  else if(a==='calDay'){calSel=el.dataset.k;render()}
+  else if(a==='calPrev'){calM--;if(calM<0){calM=11;calY--}render()}
+  else if(a==='calNext'){calM++;if(calM>11){calM=0;calY++}render()}
+  // 面接ノート
+  else if(a==='noteTab'){noteTab=el.dataset.k;render()}
+  else if(a==='addMind'){const v=$('#mindIn').value.trim();if(!v)return toast('内容を入れてね');S.mind.push({id:'m'+(S.nextId++),text:v});save();render();toast('追加しました')}
+  else if(a==='delMind'){const m=S.mind.find(x=>x.id===el.dataset.id);if(m){const i=S.mind.indexOf(m);S.mind.splice(i,1);save();render();snackFn(`「${m.text}」を消しました`,()=>{S.mind.splice(i,0,m);save();render()})}}
+  else if(a==='preCheck'){if(!S.mind.length)return toast('まずリストに追加してね');checkSet=new Set();renderCheck()}
+  else if(a==='ckToggle'){const k=el.dataset.id;checkSet.has(k)?checkSet.delete(k):checkSet.add(k);snd(checkSet.has(k)?'pop':'pet');const sc=$('#mbox').scrollTop;renderCheck();$('#mbox').scrollTop=sc;if(checkSet.size===S.mind.length)confetti(40)}
+  else if(a==='ckDone'){closeModal();const t=TASKS.find(x=>x.id==='m5');doTask(t,null)}
+  else if(a==='openFb')openSheet('fb');
+  else if(a==='fbStar'){const n=+el.dataset.n;document.querySelectorAll('.starsin button').forEach((b,i)=>b.classList.toggle('on',i<n));$('#fbStars').value=n;snd('pop')}
+  else if(a==='saveFb'){
+    const f={id:S.nextId++,co:$('#fbCo').value.trim(),date:$('#fbDate').value||today(),stage:$('#fbStage').value,stars:+$('#fbStars').value,qs:$('#fbQs').value.trim(),good:$('#fbGood').value.trim(),bad:$('#fbBad').value.trim(),memo:$('#fbMemo').value.trim()};
+    if(!f.co&&!f.qs&&!f.good&&!f.bad)return toast('何か1つは書いてね');
+    S.fbs.unshift(f);let added=0;
+    if($('#fbToMind').checked&&f.bad){f.bad.split('\n').map(s=>s.trim()).filter(Boolean).forEach(s=>{if(!S.mind.some(m=>m.text===s)){S.mind.push({id:'m'+(S.nextId++),text:s});added++}})}
+    closeSheet();noteTab='fb';
+    const e=act(`📝 面接ふり返り：${f.co||f.stage}`,25,'mensetsu',{tid:'m4',fbId:f.id});
+    snack(`✓ ふり返りを保存 +25XP${added?`・リストに${added}件追加`:''}`,e.id);confetti(30);snd('coin');checkAll()}
+  else if(a==='fbToMind'){const f=S.fbs.find(x=>x.id===id);if(!f)return;let n=0;f.bad.split('\n').map(s=>s.trim()).filter(Boolean).forEach(s=>{if(!S.mind.some(m=>m.text===s)){S.mind.push({id:'m'+(S.nextId++),text:s});n++}});save();toast(n?`🧠 リストに${n}件追加しました`:'もう追加ずみだよ')}
+  else if(a==='delFb'){ask('このふり返りを消しますか？',()=>{S.fbs=S.fbs.filter(x=>x.id!==id);save();render()})}
+  // 会社
+  else if(a==='addCo'){const v=$('#coName').value;if(!v.trim())return toast('会社名を入れてね');addCo(v)}
+  else if(a==='adv'){floatAt(el,'🌸');advCo(id)}
+  else if(a==='end'){const c=S.cos.find(x=>x.id===id);if(c)ask(`${c.name} をお見送りにしますか？`,()=>endCo(id),'お見送り')}
+  else if(a==='delCo'){const c=S.cos.find(x=>x.id===id);if(c)ask(`${c.name} をリストから消しますか？（経験値はそのまま）`,()=>{S.cos=S.cos.filter(x=>x.id!==id);save();render()})}
+  // なかま
+  else if(a==='dexTab'){dexTab=el.dataset.k;render()}
+  else if(a==='goExp'){tab='dex';dexTab='exp';render();scrollTo(0,0)}
+  else if(a==='expPick'){expPick=id;render()}
+  else if(a==='expDest'){expDest=el.dataset.k;render()}
+  else if(a==='expGo')expGo();
+  else if(a==='expBack')expBack();
+  else if(a==='weekCard')showWeek(weekStart(today()));
+  else if(a==='weekPrev')showWeek(addDays(weekSel,-7));
+  else if(a==='weekNext')showWeek(addDays(weekSel,7));
+  else if(a==='weekImg'){el.textContent='作成中…';weekImage(weekStats(weekSel)).then(url=>{window._wurl=url;el.textContent='📸 画像にする';
+    $('#wimg').innerHTML=`<img src="${url}" alt="今週のふり返りカード" style="width:100%;border-radius:16px;margin-top:14px;box-shadow:0 4px 14px rgba(0,0,0,.15)"><p class="small" style="margin:6px 0">画像を長押しで保存できるよ</p>
+    <div class="row"><a class="btn sm ghost sp" href="${url}" download="shumon_${weekSel}.png" style="text-decoration:none">ダウンロード</a>${navigator.share?'<button class="btn sm sp" data-act="weekShare">共有する</button>':''}</div>`;
+    $('#wimg img').scrollIntoView({behavior:'smooth',block:'start'})})}
+  else if(a==='weekShare'){fetch(window._wurl).then(r=>r.blob()).then(b=>{const f=new File([b],'shumon_week.png',{type:'image/png'});const d={files:[f],text:'今週の就活 #シューモン'};return navigator.canShare&&navigator.canShare(d)?navigator.share(d):navigator.share({text:'今週の就活 #シューモン'})}).catch(()=>{})}
+  else if(a==='setActive'){if(S.exp&&S.exp.mon===id)return toast('その子はいま遠征中だよ');S.active=id;save();closeModal();render();toast(`${monName(activeMon())} が相棒になった`)}
+  else if(a==='rename'){const m=S.mons.find(x=>x.id===id);if(!m)return;
+    pendingYes=()=>{m.nick=$('#askIn').value.trim().slice(0,12)||null;save();render()};
+    modal(`<h3>✏️ ニックネーム</h3><p style="margin:4px 0 10px">空にすると元の名前にもどるよ</p><input id="askIn" maxlength="12" value="${esc(m.nick||'')}" placeholder="${esc(monName(m))}"><div class="row" style="margin-top:14px"><button class="btn ghost sp" data-act="close">やめる</button><button class="btn sp" data-act="askYes">決定</button></div>`)}
+  // バックアップ
+  else if(a==='export'){const txt=JSON.stringify(S);
+    modal(`<h3>💾 書き出し</h3><p style="margin:4px 0 10px">下の文字を全部コピーして、メモ帳などに保存してね</p><textarea id="askIn" readonly style="height:120px;font-size:11px">${esc(txt)}</textarea><div class="row" style="margin-top:14px"><button class="btn ghost sp" data-act="close">とじる</button><button class="btn sp" data-act="copyExport">コピー</button></div>`)}
+  else if(a==='copyExport'){const ta=$('#askIn');ta.select();ta.setSelectionRange(0,ta.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    if(navigator.clipboard)navigator.clipboard.writeText(ta.value).then(()=>toast('コピーしました')).catch(()=>toast(ok?'コピーしました':'長押しで全選択してコピーしてね'));else toast(ok?'コピーしました':'長押しで全選択してコピーしてね')}
+  else if(a==='import'){
+    pendingYes=()=>{try{const o=JSON.parse($('#askIn').value);if(!o||o.v!==1)throw 0;S=Object.assign(fresh(),o);rebuildDays();rebuildCnt();if(!S.mind)S.mind=DEFAULT_MIND.map((t,i)=>({id:'d'+i,text:t}));save();render();toast('読み込みました')}catch(e){toast('データの形がちがうみたいです')}};
+    modal(`<h3>📥 読み込み</h3><p style="margin:4px 0 10px">書き出したデータを貼りつけてね。<b>今のデータは上書き</b>されます</p><textarea id="askIn" style="height:120px;font-size:11px"></textarea><div class="row" style="margin-top:14px"><button class="btn ghost sp" data-act="close">やめる</button><button class="btn sp" data-act="askYes">読み込む</button></div>`)}
+  else if(a==='reset'){ask('ぜんぶ消して、はじめからやり直しますか？',()=>setTimeout(()=>ask('本当に？モンスターも記録も全部消えます',()=>{S=fresh();S.mind=DEFAULT_MIND.map((t,i)=>({id:'d'+i,text:t}));S.daysBuilt=true;rebuildCnt();save();render()},'全部消す'),50),'消す')}
+});
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='coName')addCo(e.target.value);if(e.key==='Enter'&&e.target.id==='mindIn')$('[data-act=addMind]').click()});
+render();
+</script>
+</body>
+</html>
