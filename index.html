@@ -248,6 +248,39 @@ nav .badge{position:absolute;top:1px;left:50%;margin-left:9px;background:#ff4d4d
 .expscene .walker{position:absolute;bottom:4px;transition:left 1s}
 .expscene .dest{position:absolute;right:12px;bottom:16px;font-size:46px}
 .seg button{font-size:13px}
+/* ミッション一覧（見やすく） */
+.ctabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.ctab{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 2px 7px;border-radius:14px;background:#f4ece4;font-size:12px;font-weight:900;line-height:1.2}
+.ctab span{font-size:22px;line-height:1.1}
+.ctab.on{background:var(--col);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.ctab i{position:absolute;top:3px;right:5px;font-style:normal;background:var(--ok);color:#fff;border-radius:99px;font-size:10px;padding:0 5px;line-height:1.5}
+.tlist2{display:flex;flex-direction:column;gap:8px}
+.trow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border-radius:16px;background:#fff;border:2px solid var(--sh);box-shadow:0 3px 0 var(--sh);transition:transform .08s}
+.trow:active{transform:translateY(3px);box-shadow:0 0 0 var(--sh)}
+.trow .ic{width:40px;height:40px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:20px;flex:none}
+.trow.dn{background:#f6fbf8}
+.trow.dn .ic{background:var(--ok);color:#fff;font-weight:900}
+.trow b{flex:1;min-width:0;font-size:16px;line-height:1.35}
+.trow .pk2{display:block;font-size:12px;font-weight:900;color:#ff4d6d}
+.trow small{display:block;font-size:12px;color:var(--ok);font-weight:900}
+.trow .pill{background:var(--col);color:#fff;font-size:14px;font-weight:900;border-radius:10px;padding:5px 10px;white-space:nowrap}
+.trow .x{color:var(--sub);padding:4px 2px;font-size:14px}
+/* コイン・ガチャ */
+.coinchip{font-weight:900;font-size:14px;background:#fff3c4;border-radius:12px;padding:5px 9px;white-space:nowrap;box-shadow:0 2px 0 #e9d48a}
+.coinchip.ready{background:#ffd84a;animation:wob 1.6s infinite}
+.gspin{animation:shake .15s infinite}
+.rare{display:inline-block;color:#fff;font-weight:900;font-size:22px;letter-spacing:.08em;padding:4px 18px;border-radius:12px;margin-bottom:6px;text-shadow:0 2px 0 rgba(0,0,0,.25);animation:pop .4s cubic-bezier(.2,1.8,.4,1)}
+/* クリティカル演出 */
+.critfx{position:fixed;inset:0;display:grid;place-items:center;z-index:75;pointer-events:none}
+.critfx div{text-align:center;transform:rotate(-8deg);animation:crit 1.25s ease-out forwards}
+.critfx b{display:block;font-size:60px;font-weight:900;color:#ff4d6d;-webkit-text-stroke:3px #fff;text-shadow:0 6px 0 #2a211d;line-height:1}
+.critfx span{display:inline-block;margin-top:8px;background:#2a211d;color:#fff;font-weight:900;font-size:18px;padding:6px 14px;border-radius:12px}
+@keyframes crit{0%{transform:scale(3) rotate(-8deg);opacity:0}22%{transform:scale(1) rotate(-8deg);opacity:1}75%{opacity:1}100%{transform:scale(1.08) rotate(-8deg) translateY(-40px);opacity:0}}
+/* お客さん */
+.visitor{position:absolute;left:-6px;bottom:-2px;z-index:2;animation:vhop 2.4s ease-in-out infinite;cursor:pointer}
+.visitor svg{display:block}
+.visitor .ex{position:absolute;top:0;right:2px;background:#ff4d4d;color:#fff;border-radius:99px;font-size:11px;font-weight:900;padding:0 6px;animation:wob 1.2s infinite}
+@keyframes vhop{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 </style>
 </head>
 <body>
@@ -350,6 +383,8 @@ const ACC={
   ribbon:{name:'リボン',icon:'🎀'},tie:{name:'ネクタイ',icon:'👔'},beret:{name:'ベレー帽',icon:'🎨'},shades:{name:'サングラス',icon:'🕶️'},
   flowers:{name:'花かんむり',icon:'🌼'},phones:{name:'ヘッドホン',icon:'🎧'},crownS:{name:'ミニ王冠',icon:'👑'},starpin:{name:'星のピン',icon:'⭐'},
   scarf:{name:'マフラー',icon:'🧣'},straw:{name:'麦わら帽子',icon:'👒'},roundg:{name:'まるメガネ',icon:'👓'},
+  cap:{name:'キャップ',icon:'🧢',gacha:1},bowtie:{name:'蝶ネクタイ',icon:'🤵',gacha:1},halo:{name:'天使の輪',icon:'😇',gacha:1},
+  leaf:{name:'頭の葉っぱ',icon:'🌱',gacha:1},medal:{name:'金メダル',icon:'🥇',gacha:1},horns:{name:'小悪魔ツノ',icon:'😈',gacha:1},
 };
 const TITLES=[[0,'就活ひよこ'],[100,'就活みならい'],[300,'エントリー戦士'],[600,'ES職人'],[1000,'面接の達人'],[1600,'内定ハンター'],[2500,'就活レジェンド']];
 const PRAISE=['えらい！','その調子！','ちゃんと進んでるよ','1つできたら100点','きみ、すごいじゃん','いいね、強くなった','今日のきみは昨日より強い','コツコツが最強'];
@@ -357,7 +392,10 @@ const IDLE=['今日は何からやる？','ピックアップは2倍だよ！','
 const PET=['えへへ','くすぐったい〜','もっとなでて','きみの手、あったかい','ふふっ','がんばってるの知ってるよ'];
 
 /* ========= 状態 ========= */
-function fresh(){return{v:1,total:0,mons:[],active:null,egg:{p:0,need:1,counts:{}},eggCycle:0,cos:[],log:[],days:{},custom:[],seen:{},nextId:1,mis:null,items:{},pets:{day:null,n:0},mute:false,mind:null,fbs:[],cnt:null,badges:{},exp:null,weekShown:null}}
+function fresh(){return{v:1,total:0,mons:[],active:null,egg:{p:0,need:1,counts:{}},eggCycle:0,cos:[],log:[],days:{},custom:[],seen:{},nextId:1,mis:null,items:{},pets:{day:null,n:0},mute:false,mind:null,fbs:[],cnt:null,badges:{},exp:null,weekShown:null,coins:0,loginDay:null,visit:null,shinyEgg:false}}
+const CSHORT={jibun:'自己分析',kigyo:'企業研究',es:'ES・書類',mensetsu:'面接',event:'説明会',test:'Webテスト',rest:'休む'};
+const FAV_DEFAULT=['v5','k1','k2','e1','t1','m1','j5','r1'];
+const GACHA_COST=5;
 let S;
 try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=fresh()}
 if(!S.mind)S.mind=DEFAULT_MIND.map((t,i)=>({id:'d'+i,text:t}));
@@ -375,7 +413,7 @@ if(!S.badges)S.badges={};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('保存できませんでした')}}
 if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(()=>{})}
 
-let tab='home',curCat='kigyo',hopNext=false,say=null,gid=0,sheetMode=null,noteTab='mind',calSel=null,calY,calM;
+let tab='home',curCat='fav',hopNext=false,say=null,gid=0,sheetMode=null,noteTab='mind',calSel=null,calY,calM;
 
 /* ========= ユーティリティ ========= */
 const $=s=>document.querySelector(s);
@@ -467,6 +505,12 @@ function accSVG(a,G){
   if(a==='starpin')return star(cx-rx*.5,top+18,12,'#ffd23f',OL);
   if(a==='scarf'){const y=ey+33;return`<path d="M${cx-rx*.82} ${y} Q${cx} ${y+14} ${cx+rx*.82} ${y} L${cx+rx*.8} ${y+11} Q${cx} ${y+25} ${cx-rx*.8} ${y+11}Z" fill="#e5484d" ${L}/><rect x="${cx+12}" y="${y+13}" width="13" height="26" rx="4" fill="#e5484d" ${L}/><path d="M${cx+14} ${y+31} h9" stroke="#fff" stroke-width="2.5"/>`}
   if(a==='straw')return`<ellipse cx="${cx}" cy="${top+6}" rx="${rx*1.05}" ry="13" fill="#f2c46d" ${L}/><path d="M${cx-rx*.5} ${top+4} Q${cx-rx*.48} ${top-24} ${cx} ${top-24} Q${cx+rx*.48} ${top-24} ${cx+rx*.5} ${top+4}Z" fill="#f7d488" ${L}/><path d="M${cx-rx*.5} ${top-3} Q${cx} ${top+3} ${cx+rx*.5} ${top-3}" stroke="#e5484d" stroke-width="6" fill="none"/>`;
+  if(a==='cap')return`<path d="M${cx+rx*.25} ${top+6} q34 -2 44 9 q-22 7 -44 3z" fill="#1c5bc4" ${L}/><path d="M${cx-rx*.72} ${top+12} Q${cx-rx*.6} ${top-28} ${cx} ${top-28} Q${cx+rx*.6} ${top-28} ${cx+rx*.72} ${top+12}Z" fill="#2f7cf6" ${L}/><circle cx="${cx}" cy="${top-27}" r="4" fill="#ff7a45" ${L}/>`;
+  if(a==='bowtie'){const y=cy+ry*.3;return`<path d="M${cx} ${y} L${cx-17} ${y-10} L${cx-17} ${y+10}Z" fill="#e5484d" ${L}/><path d="M${cx} ${y} L${cx+17} ${y-10} L${cx+17} ${y+10}Z" fill="#e5484d" ${L}/><circle cx="${cx}" cy="${y}" r="5" fill="#b8323a" ${L}/>`}
+  if(a==='halo')return`<ellipse cx="${cx}" cy="${top-18}" rx="30" ry="8" fill="none" stroke="${OL}" stroke-width="11"/><ellipse cx="${cx}" cy="${top-18}" rx="30" ry="8" fill="none" stroke="#ffd84a" stroke-width="6"/>`;
+  if(a==='leaf')return`<path d="M${cx} ${top+6} q3 -14 -3 -22" fill="none" stroke="${OL}" stroke-width="7" stroke-linecap="round"/><path d="M${cx} ${top+6} q3 -14 -3 -22" fill="none" stroke="#3fa34d" stroke-width="3.5" stroke-linecap="round"/><path d="M${cx-3} ${top-16} q-24 -12 -30 6 q18 9 30 -6z" fill="#5fcf5f" ${L}/><path d="M${cx-3} ${top-16} q20 -14 28 2 q-14 9 -28 -2z" fill="#7fe07f" ${L}/>`;
+  if(a==='medal'){const y=cy+ry*.28;return`<path d="M${cx-12} ${y-14} L${cx} ${y+4} L${cx+12} ${y-14}" fill="none" stroke="#2f7cf6" stroke-width="7"/><circle cx="${cx}" cy="${y+12}" r="11" fill="#ffc83d" ${L}/>${star(cx,y+12,6,'#fff3b0')}`}
+  if(a==='horns')return`<path d="M${cx-rx*.62} ${top+16} Q${cx-rx*.85} ${top-10} ${cx-rx*.5} ${top-22} Q${cx-rx*.55} ${top-4} ${cx-rx*.3} ${top+8}Z" fill="#8a1f3d" ${L}/><path d="M${cx+rx*.62} ${top+16} Q${cx+rx*.85} ${top-10} ${cx+rx*.5} ${top-22} Q${cx+rx*.55} ${top-4} ${cx+rx*.3} ${top+8}Z" fill="#8a1f3d" ${L}/>`;
   if(a==='roundg')return`<g fill="none" stroke="${OL}" stroke-width="3.5"><circle cx="${cx-21}" cy="${ey}" r="16"/><circle cx="${cx+21}" cy="${ey}" r="16"/><path d="M${cx-5} ${ey-2} Q${cx} ${ey-7} ${cx+5} ${ey-2}"/></g>`;
   return'';
 }
@@ -643,12 +687,23 @@ function act(label,xp,cat,extra={}){
   return e;
 }
 function doTask(t,el){
-  const pk=isPick(t.id)&&!pickDone(t.id),xp=pk?t.xp*2:t.xp;
-  if(el){floatAt(el,`+${xp}`);burst(el,pk?'⚡':'✨',pk?9:6)}
-  snd(pk?'coin':'pop');closeSheet();
-  const e=act(t.name+(pk?'（2倍）':''),xp,t.cat,{tid:t.id,pick:pk});
-  snack(`✓「${t.name}」+${xp}XP${pk?' ⚡2倍':''}`,e.id);
+  const pk=isPick(t.id)&&!pickDone(t.id);let xp=pk?t.xp*2:t.xp;
+  // ラッキー演出：たまにクリティカル（XP3倍）やコイン
+  const roll=Math.random(),crit=roll<.12,luckyCoin=!crit&&roll<.22;
+  if(crit)xp*=3;
+  const coins=(pk?2:1)+(luckyCoin?3:0);
+  if(el){floatAt(el,`+${xp}`);burst(el,crit?'💥':pk?'⚡':'✨',crit?12:pk?9:6)}
+  snd(crit?'box':pk?'coin':'pop');closeSheet();
+  S.coins=(S.coins||0)+coins;
+  const e=act(t.name+(crit?'（クリティカル！）':pk?'（2倍）':''),xp,t.cat,{tid:t.id,pick:pk,coins});
+  if(crit){critFx('CRITICAL!','XP 3倍！');confetti(50)}
+  else if(luckyCoin){critFx('LUCKY!','コイン +3 🪙');snd('coin')}
+  snack(`✓「${t.name}」+${xp}XP ・ 🪙+${coins}${crit?' 💥3倍':pk?' ⚡2倍':''}`,e.id);
   return e;
+}
+function critFx(big,small){
+  const d=document.createElement('div');d.className='critfx';d.innerHTML=`<div><b>${big}</b><span>${small}</span></div>`;
+  document.body.appendChild(d);setTimeout(()=>d.remove(),1300);
 }
 function showEvolve({m,from,st}){
   save();
@@ -663,7 +718,7 @@ function hatch(){
   const counts=S.egg.counts;let pool=[];
   for(const sp in SPECIES){const P=SPECIES[sp];if(P.legend||P.hidden)continue;const n=counts[P.cat]||0;for(let i=0;i<n;i++)pool.push(sp)}
   if(!pool.length)pool=Object.keys(SPECIES).filter(k=>!SPECIES[k].legend&&!SPECIES[k].hidden);
-  const sp=pick(pool),shiny=Math.random()<.05;
+  const sp=pick(pool),shiny=S.shinyEgg||Math.random()<.05;S.shinyEgg=false;
   const m={id:S.nextId++,sp,xp:0,shiny,born:today(),nick:null};
   S.mons.push(m);markSeen(sp,0);
   if(!S.active)S.active=m.id;
@@ -721,6 +776,7 @@ function revert(e){
   const i=S.log.indexOf(e);if(i<0)return;
   S.log.splice(i,1);S.total=Math.max(0,S.total-e.xp);
   cntAdd(e,-1);
+  if(e.coins)S.coins=Math.max(0,(S.coins||0)-e.coins);
   if(e.expAdd&&S.exp&&e.expKey===expKey())S.exp.prog=Math.max(0,S.exp.prog-e.expAdd);
   const m=S.mons.find(x=>x.id===e.mon);if(m)m.xp=Math.max(0,m.xp-e.xp);
   if(e.eggAdd&&e.eggCycle===S.eggCycle){S.egg.p=Math.max(0,S.egg.p-e.eggAdd);if(e.cat&&S.egg.counts[e.cat])S.egg.counts[e.cat]--}
@@ -739,7 +795,7 @@ function header(){
   const pct=nt?((S.total-cur[0])/(nt[0]-cur[0]))*100:100,sk=streakInfo();
   return`<div class="top"><span class="title-badge">${titleOf(S.total)}</span>
   <div class="sp"><div class="bar"><i style="width:${pct}%"></i></div><div class="small" style="margin-top:2px">${nt?`次の称号まで あと${nt[0]-S.total}`:'最高の称号！'}</div></div>
-  <button class="hbtn" data-act="mute" aria-label="音">${S.mute?'🔇':'🔊'}</button><button class="streak" data-act="streakInfo">🔥${sk.cur}日</button></div>`;
+  <button class="hbtn" data-act="mute" aria-label="音">${S.mute?'🔇':'🔊'}</button><button class="coinchip ${(S.coins||0)>=GACHA_COST?'ready':''}" data-act="gacha">🪙${S.coins||0}</button><button class="streak" data-act="streakInfo">🔥${sk.cur}</button></div>`;
 }
 
 /* ========= ホーム ========= */
@@ -750,7 +806,7 @@ function homeView(){
     const st=stageOf(m),L=lvInfo(m.xp),r=eggReady(),pct=Math.min(100,Math.floor(S.egg.p/S.egg.need*100));
     const line=say||pick(todayCount()?PRAISE.concat(GREET[T]):GREET[T].concat(IDLE));
     h+=`<div class="card hero sky ${T}" style="background:${SKY[T]}">${T==='night'?'<div class="stars">✦ ✧ ✦ ✧ ✦</div>':''}
-    <div class="monwrap" data-act="poke"><div class="rays"></div>${monOf(m,140,'mon'+(hopNext?' hop':''))}</div>
+    <div class="monwrap" data-act="poke"><div class="rays"></div>${monOf(m,140,'mon'+(hopNext?' hop':''))}${visitorHTML()}</div>
     <div class="sp heroinfo"><div class="bubble">${esc(line)}</div>
     <div class="monname">${esc(monName(m))}<span class="lv">Lv${L.lv}</span></div>
     <div class="bar g" style="margin:7px 0 3px"><i style="width:${L.rest/L.need*100}%"></i></div>
@@ -782,16 +838,26 @@ function homeView(){
   hopNext=false;
   return h;
 }
+function favTasks(){
+  const all=allTasks(),ids=Object.entries(S.cnt.t||{}).filter(([id,n])=>n>0&&all.some(t=>t.id===id)).sort((a,b)=>b[1]-a[1]).map(([id])=>id);
+  for(const d of FAV_DEFAULT)if(ids.length<8&&!ids.includes(d))ids.push(d);
+  return ids.slice(0,8).map(id=>all.find(t=>t.id===id)).filter(Boolean);
+}
 function tasksSheet(){
-  const doneToday=new Set(S.log.filter(e=>e.day===today()&&e.tid).map(e=>e.tid));
+  const doneToday={};S.log.filter(e=>e.day===today()&&e.tid&&isAction(e)).forEach(e=>doneToday[e.tid]=(doneToday[e.tid]||0)+1);
+  const catDone=c=>allTasks().filter(t=>t.cat===c).reduce((a,t)=>a+(doneToday[t.id]||0),0);
+  const list=curCat==='fav'?favTasks():allTasks().filter(t=>t.cat===curCat);
+  const tabs=[['fav','⭐','よく使う','#ff9a3d']].concat(Object.entries(CATS).map(([k,v])=>[k,v.icon,CSHORT[k],v.col]));
+  const formCat=curCat==='fav'?'kigyo':curCat;
   return`<div class="grip"></div><div class="row" style="margin-bottom:10px"><h2 class="sp" style="margin:0">✅ ミッション</h2><button class="btn sm ghost" data-act="closeSheet">とじる</button></div>
-  <div class="chips">${Object.entries(CATS).map(([k,v])=>`<button class="chip ${k===curCat?'on':''}" data-act="cat" data-cat="${k}">${v.icon} ${v.name}</button>`).join('')}</div>
-  <div class="tasks">${allTasks().filter(t=>t.cat===curCat).map(t=>{const pk=isPick(t.id)&&!pickDone(t.id);return`<button class="tbtn" style="${catVars(t.cat)}" data-act="task" data-id="${t.id}">
-  ${t.custom?`<span class="x" data-act="delTask" data-id="${t.id}">✕</span>`:pk?'<span class="tag pk2">⚡2倍</span>':doneToday.has(t.id)?'<span class="tag">今日✓</span>':''}
-  <b>${esc(t.name)}</b><span class="pill">+${pk?t.xp*2:t.xp} XP</span></button>`}).join('')}</div>
+  <div class="ctabs">${tabs.map(([k,ic,n,col])=>{const c=k==='fav'?0:catDone(k);return`<button class="ctab ${k===curCat?'on':''}" style="--col:${col}" data-act="cat" data-cat="${k}"><span>${ic}</span>${n}${c?`<i>${c}</i>`:''}</button>`}).join('')}</div>
+  ${curCat==='fav'?'<p class="small" style="margin:-4px 0 8px">よく記録するミッションが、ここに集まるよ</p>':''}
+  <div class="tlist2">${list.map(t=>{const pk=isPick(t.id)&&!pickDone(t.id),dn=doneToday[t.id];return`<button class="trow ${dn?'dn':''}" style="${catVars(t.cat)}" data-act="task" data-id="${t.id}">
+  <span class="ic">${dn?'✓':CATS[t.cat].icon}</span><b>${esc(t.name)}${pk?'<span class="pk2">⚡ 今日のピックアップ（2倍）</span>':dn?`<small>今日${dn>1?dn+'回':''}やった！</small>`:''}</b>
+  <span class="pill">+${pk?t.xp*2:t.xp}</span>${t.custom?`<span class="x" data-act="delTask" data-id="${t.id}">✕</span>`:''}</button>`}).join('')}</div>
   <details style="margin-top:14px"><summary>＋ 自分のミッションを作る</summary>
   <div class="form"><input id="ntName" placeholder="例：志望動機を声に出して読む" maxlength="30">
-  <div class="r2"><select id="ntCat">${Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${k===curCat?'selected':''}>${v.icon} ${v.name}</option>`).join('')}</select>
+  <div class="r2"><select id="ntCat">${Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${k===formCat?'selected':''}>${v.icon} ${v.name}</option>`).join('')}</select>
   <select id="ntXp"><option value="5">+5</option><option value="10">+10</option><option value="15" selected>+15</option><option value="20">+20</option><option value="30">+30</option><option value="50">+50</option></select></div>
   <button class="btn" data-act="addTask">追加する</button></div></details>`;
 }
@@ -1155,6 +1221,75 @@ function dressView(){
   return h+`<p class="small" style="margin:8px 0 0">経験値は「相棒」に入るよ。たまごは、最近よくやったジャンルの子が生まれやすい。たまに色ちがいも…？</p></div>`;
 }
 
+/* ========= 開いた瞬間ボーナス・お客さん・ガチャ ========= */
+function whenFree(fn,delay){setTimeout(function w(){if($('#modal').classList.contains('show'))setTimeout(w,1000);else fn()},delay)}
+function loginBonus(){
+  const m=activeMon();if(!m)return;
+  const c=3+Math.floor(Math.random()*4);S.coins=(S.coins||0)+c;let extra='';
+  const r=Math.random();
+  if(r<.15){const un=Object.keys(ACC).filter(k=>!S.items[k]);if(un.length){const a=pick(un);S.items[a]=true;extra=`<div style="font-size:44px">${ACC[a].icon}</div><b>${ACC[a].name}</b> も拾ってきた！`}}
+  else if(r<.45){S.egg.p+=20;extra='🥚 たまごも少しあたためておいたよ（+20）'}
+  save();render();
+  const T=tod(),hi={morning:'おはよう！',day:'やっほー！',evening:'おかえり！',night:'こんばんは！'}[T];
+  modal(`<div class="small">今日はじめて来てくれた！</div><h3>${hi}これあげる</h3>
+  <div class="flash">${monOf(m,150,'mon hop')}</div>
+  <div style="font-size:38px;font-weight:900;color:#d99a00">🪙 +${c}</div>
+  ${extra?`<p style="margin:8px 0 14px">${extra}</p>`:'<p>コインは右上の🪙からガチャに使えるよ</p>'}
+  <button class="btn" data-act="close">ありがとう！</button>`);snd('coin');burst($('#mbox'),'🪙',8);
+}
+// 日替わりのお客さん
+function visitorToday(){
+  const t=today();
+  if(!S.visit||S.visit.day!==t){
+    const R=rng(+t.replace(/-/g,'')%2147483646+7);R();
+    const am=activeMon(),pool=Object.keys(SPECIES).filter(k=>!SPECIES[k].legend&&!SPECIES[k].hidden&&(!am||k!==am.sp));
+    S.visit={day:t,sp:pool[Math.floor(R()*pool.length)],st:Math.floor(R()*3),greeted:false};save();
+  }
+  return S.visit;
+}
+function visitorHTML(){if(!S.mons.length)return'';const v=visitorToday();return`<div class="visitor" data-act="visitor">${monSVG(v.sp,v.st,false,54)}${v.greeted?'':'<span class="ex">!</span>'}</div>`}
+const VLINES={fox:'となりの森から来たよ。ちょっと休ませて〜',owl:'この会社、調べてみた？ホー',dragon:'ES、1問だけ書いてみよ。燃えるで',lion:'今日も声、出していこな！',bird:'説明会の帰りに寄ってみた！',bot:'ピピッ。今日のきみ、計算どおり順調',bunny:'むにゃ…ちょっとだけ一緒に休憩しよ'};
+function visitorTap(){
+  const v=visitorToday(),P=SPECIES[v.sp];let gift='';
+  if(!v.greeted){v.greeted=true;S.coins=(S.coins||0)+2;gift='<div style="font-size:30px;font-weight:900;color:#d99a00">🪙 +2</div>';S.met=S.met||{};S.met[v.sp]=(S.met[v.sp]||0)+1;save();render();snd('coin')}else snd('pet');
+  modal(`<div class="small">今日のお客さん</div><h3>${esc(P.names[v.st])} が遊びに来た！</h3>${monSVG(v.sp,v.st,false,150,'mon hop')}
+  <div style="background:var(--soft);border-radius:14px;padding:10px 12px;margin:10px 0;font-weight:800">💬 ${esc(VLINES[P.kind]||'こんにちは！')}</div>${gift}
+  <p class="small">お客さんは毎日入れかわるよ。明日はだれが来るかな？</p><button class="btn" data-act="close">またね</button>`);
+}
+// ガチャ
+function gachaMachine(spin){
+  const caps=['#ff7a45','#4fa3ff','#ffd84a','#2fd394','#ff6fb5','#a78bfa'];let c='';
+  for(let i=0;i<9;i++){const x=60+((i*37)%80),y=44+((i*23)%46);c+=`<circle cx="${x}" cy="${y}" r="11" fill="${caps[i%6]}" stroke="${OL}" stroke-width="3"/><path d="M${x-11} ${y} h22" stroke="${OL}" stroke-width="2"/>`}
+  return`<svg viewBox="0 0 200 200" width="190" height="190" class="${spin?'gspin':''}"><circle cx="100" cy="66" r="58" fill="#e9f6ff" stroke="${OL}" stroke-width="5"/>${c}<ellipse cx="78" cy="38" rx="16" ry="9" fill="#fff" opacity=".8"/>
+  <path d="M46 112 h108 l10 70 h-128z" fill="#ff5f57" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><circle cx="100" cy="142" r="16" fill="#ffd84a" stroke="${OL}" stroke-width="4"/><path d="M92 142 h16" stroke="${OL}" stroke-width="5" stroke-linecap="round"/><rect x="84" y="164" width="32" height="14" rx="4" fill="#2a211d"/></svg>`;
+}
+function gachaView(){
+  const c=S.coins||0;
+  modal(`<h3>🎰 シューモンガチャ</h3>${gachaMachine(false)}
+  <div style="font-size:24px;font-weight:900;margin:4px 0">🪙 ${c}</div>
+  <p class="small" style="margin:0 0 12px">1回 🪙${GACHA_COST} ・ 記録するたびにコインがたまるよ<br>SSR：色ちがいのたまご ／ SR：ガチャ限定アクセサリー</p>
+  <button class="btn wide" data-act="gachaSpin" ${c<GACHA_COST?'disabled style="opacity:.45"':''}>${c<GACHA_COST?`あと🪙${GACHA_COST-c}で回せる`:'1回まわす！'}</button>
+  <button class="btn ghost wide" data-act="close" style="margin-top:10px">とじる</button>`);
+}
+function gachaSpin(){
+  if((S.coins||0)<GACHA_COST)return;S.coins-=GACHA_COST;
+  const r=Math.random();let rare,html,xp=0;
+  const unG=Object.keys(ACC).filter(k=>ACC[k].gacha&&!S.items[k]),unA=Object.keys(ACC).filter(k=>!S.items[k]);
+  if(r<.04&&!S.shinyEgg){rare='SSR';S.shinyEgg=true;html=`<div style="font-size:60px">🌈🥚</div><h3>色ちがいのたまご！</h3><p>次に生まれる子は、ぜったい色ちがい！</p>`}
+  else if(r<.20&&(unG.length||unA.length)){rare='SR';const a=pick(unG.length?unG:unA);S.items[a]=true;html=`<div style="font-size:60px">${ACC[a].icon}</div><h3>${ACC[a].name}！</h3><p>なかま → きせかえ で相棒につけられるよ</p>`}
+  else if(r<.55){rare='R';if(Math.random()<.5){S.egg.p+=50;html=`<div style="font-size:60px">🥚</div><h3>たまご +50</h3><p>たまごがぽかぽかになった</p>`}else{xp=40;html=`<div style="font-size:60px">💎</div><h3>経験値 +40</h3><p>相棒がぐんと育った</p>`}}
+  else{rare='N';if(Math.random()<.5){xp=15;html=`<div style="font-size:60px">🍙</div><h3>おにぎり（経験値 +15）</h3><p>相棒がおいしそうに食べた</p>`}else{S.coins+=2;html=`<div style="font-size:60px">🪙</div><h3>コイン +2</h3><p>ちょっとだけ返ってきた</p>`}}
+  save();
+  modal(`<h3>🎰 ガラガラ…</h3>${gachaMachine(true)}`);snd('pop');
+  setTimeout(()=>{
+    if(xp)act('🎰 ガチャのごほうび',xp,null,{type:'reward'});
+    const col={SSR:'linear-gradient(90deg,#ff6fb5,#ffd84a,#2fd394,#4fa3ff)',SR:'#a78bfa',R:'#4fa3ff',N:'#b5a69b'}[rare];
+    modal(`<div class="rare" style="background:${col}">${rare}</div>${html}
+    <div class="row" style="margin-top:6px"><button class="btn ghost sp" data-act="close">とじる</button><button class="btn sp" data-act="gacha">もう1回</button></div>`);
+    snd(rare==='SSR'||rare==='SR'?'box':'coin');if(rare==='SSR'||rare==='SR')confetti(rare==='SSR'?120:50);render();
+  },1300);
+}
+
 /* ========= 描画 ========= */
 const TABS=[['home','🏠','ホーム'],['cal','📅','カレンダー'],['note','🎤','面接ノート'],['tree','🌳','内定の木'],['dex','🐾','なかま']];
 function render(){
@@ -1165,9 +1300,11 @@ function render(){
   $('#nav').innerHTML=TABS.map(([k,i,n])=>`<button class="${k===tab?'on':''}" data-act="tab" data-tab="${k}"><span>${i}</span>${n}${k==='home'&&alertOn&&tab!=='home'?'<i class="badge">!</i>':''}</button>`).join('');
   if(sheetMode==='tasks')renderSheet();
   say=null;
-  // 週が変わって最初に開いたら、先週のふり返りカード
+  // その日はじめて開いたら、相棒がおみやげ（開いた瞬間ボーナス）
+  if(S.loginDay!==today()&&S.mons.length&&activeMon()){S.loginDay=today();save();setTimeout(loginBonus,600)}
+  // 週が変わって最初に開いたら、先週のふり返りカード（ほかの画面が閉じてから）
   const ws=weekStart(today());
-  if(S.weekShown!==ws){S.weekShown=ws;save();const pw=addDays(ws,-7);if(weekStats(pw).n>0)setTimeout(()=>showWeek(pw),700)}
+  if(S.weekShown!==ws){S.weekShown=ws;save();const pw=addDays(ws,-7);if(weekStats(pw).n>0)whenFree(()=>showWeek(pw),1500)}
 }
 function renderSheet(){
   $('#sbox').innerHTML=sheetMode==='fb'?fbSheet():tasksSheet();
@@ -1193,6 +1330,9 @@ document.addEventListener('click',ev=>{
   else if(a==='delTask'){ev.stopPropagation();const k=el.dataset.id;ask('このミッションを消しますか？',()=>{S.custom=S.custom.filter(x=>x.id!==k);save();renderSheet()})}
   else if(a==='addTask'){const n=$('#ntName').value.trim();if(!n)return toast('ミッション名を入れてね');const c=$('#ntCat').value;S.custom.push({id:'c'+(S.nextId++),cat:c,name:n,xp:+$('#ntXp').value,custom:true});curCat=c;save();renderSheet();toast('追加しました')}
   else if(a==='hatch')hatch();
+  else if(a==='gacha')gachaView();
+  else if(a==='gachaSpin')gachaSpin();
+  else if(a==='visitor'){ev.stopPropagation();visitorTap()}
   else if(a==='openBox')openBox();
   else if(a==='mute'){S.mute=!S.mute;save();render();if(!S.mute)snd('pop')}
   else if(a==='equip'){const m=activeMon();if(!m)return;m.acc=m.acc===el.dataset.k?null:el.dataset.k;snd('pop');save();render()}
