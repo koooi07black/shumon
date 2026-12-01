@@ -276,6 +276,45 @@ nav .badge{position:absolute;top:1px;left:50%;margin-left:9px;background:#ff4d4d
 .critfx b{display:block;font-size:60px;font-weight:900;color:#ff4d6d;-webkit-text-stroke:3px #fff;text-shadow:0 6px 0 #2a211d;line-height:1}
 .critfx span{display:inline-block;margin-top:8px;background:#2a211d;color:#fff;font-weight:900;font-size:18px;padding:6px 14px;border-radius:12px}
 @keyframes crit{0%{transform:scale(3) rotate(-8deg);opacity:0}22%{transform:scale(1) rotate(-8deg);opacity:1}75%{opacity:1}100%{transform:scale(1.08) rotate(-8deg) translateY(-40px);opacity:0}}
+/* 大きい相棒 */
+.hero2{text-align:center;padding:12px 14px 12px;overflow:hidden}
+.b2{position:relative;z-index:2;margin:0 auto -4px;font-size:14px}
+.b2:after{left:50%;top:auto;bottom:-11px;margin:0 0 0 -8px;border:8px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.monwrap2{position:relative;height:214px;display:flex;align-items:center;justify-content:center}
+.hero2 .rays{width:420px;height:420px;margin:-210px 0 0 -210px}
+.hinfo{gap:12px;text-align:left;margin-top:2px}
+.hero2 .monname{white-space:nowrap;font-size:20px}
+.hero2 .hchips{justify-content:center;flex-wrap:wrap}
+.hero2 .visitor{left:4px;bottom:6px}
+.hero2 .visitor svg{width:64px;height:64px}
+/* ボックス */
+.seg5 button{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 2px;font-size:11px}
+.seg5 button span{font-size:18px;line-height:1.2}
+.boxh{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center;margin-bottom:10px}
+.bxa{height:44px;border-radius:14px;background:#f4e8de;font-size:24px;font-weight:900;box-shadow:0 3px 0 #e2d0c1}
+.bxname{height:44px;border-radius:14px;background:#fff;border:2px solid var(--line);font-size:17px;font-weight:900}
+.bxname small{font-size:12px;color:var(--sub);margin-left:6px}
+.boxg{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:8px;border-radius:18px;border:3px solid var(--ink);user-select:none;-webkit-user-select:none}
+.slot{aspect-ratio:1;border-radius:12px;background:rgba(255,255,255,.4);border:2px solid rgba(43,33,64,.12);position:relative;display:grid;place-items:center}
+.slot.sel{background:#fff;box-shadow:0 0 0 3px var(--main)}
+.slot.over{background:#fff;border:3px dashed var(--ink)}
+.bm{width:100%;height:100%;display:grid;place-items:center;touch-action:none;cursor:grab;position:relative}
+.bm svg{width:132%;height:132%;margin:-16%;overflow:visible;pointer-events:none}
+.bm.lift{opacity:.25}
+.bm i{position:absolute;font-style:normal;font-size:9px;font-weight:900;line-height:1.4;border-radius:99px}
+.bm .pb{bottom:-3px;left:50%;transform:translateX(-50%);background:var(--main);color:#fff;padding:0 5px;white-space:nowrap}
+.bm .eb{top:-4px;right:-3px;font-size:12px}
+.bm .sb{top:-4px;left:-3px;font-size:11px}
+.dragghost{position:fixed;width:90px;height:90px;pointer-events:none;z-index:90;transform:translate(-50%,-65%) scale(1.2);filter:drop-shadow(0 8px 6px rgba(0,0,0,.25))}
+.dragghost svg{width:100%;height:100%}
+.boxdots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.boxdots i{width:8px;height:8px;border-radius:50%;background:#e2d0c1}
+.boxdots i.on{background:var(--main)}
+.movebar{display:flex;align-items:center;gap:8px;background:#fff3c4;border-radius:12px;padding:8px 10px;margin-bottom:8px;font-size:13px;font-weight:800}
+.selcard{animation:pop .3s ease-out}
+.wps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.wps button{height:70px;border-radius:14px;border:3px solid var(--ink);display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px}
+.wps button span{background:#fff;border-radius:8px;padding:1px 8px;font-size:12px;font-weight:900}
 /* お客さん */
 .visitor{position:absolute;left:-6px;bottom:-2px;z-index:2;animation:vhop 2.4s ease-in-out infinite;cursor:pointer}
 .visitor svg{display:block}
@@ -396,6 +435,7 @@ function fresh(){return{v:1,total:0,mons:[],active:null,egg:{p:0,need:1,counts:{
 const CSHORT={jibun:'自己分析',kigyo:'企業研究',es:'ES・書類',mensetsu:'面接',event:'説明会',test:'Webテスト',rest:'休む'};
 const FAV_DEFAULT=['v5','k1','k2','e1','t1','m1','j5','r1'];
 const GACHA_COST=5;
+const SHARE_URL='https://koooi07black.github.io/shumon/';
 let S;
 try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=fresh()}
 if(!S.mind)S.mind=DEFAULT_MIND.map((t,i)=>({id:'d'+i,text:t}));
@@ -805,14 +845,14 @@ function homeView(){
   if(m){
     const st=stageOf(m),L=lvInfo(m.xp),r=eggReady(),pct=Math.min(100,Math.floor(S.egg.p/S.egg.need*100));
     const line=say||pick(todayCount()?PRAISE.concat(GREET[T]):GREET[T].concat(IDLE));
-    h+=`<div class="card hero sky ${T}" style="background:${SKY[T]}">${T==='night'?'<div class="stars">✦ ✧ ✦ ✧ ✦</div>':''}
-    <div class="monwrap" data-act="poke"><div class="rays"></div>${monOf(m,140,'mon'+(hopNext?' hop':''))}${visitorHTML()}</div>
-    <div class="sp heroinfo"><div class="bubble">${esc(line)}</div>
-    <div class="monname">${esc(monName(m))}<span class="lv">Lv${L.lv}</span></div>
-    <div class="bar g" style="margin:7px 0 3px"><i style="width:${L.rest/L.need*100}%"></i></div>
-    <div class="small">${st<2?`進化まで あと${(st===0?5:12)-L.lv}Lv`:`次のLvまで ${L.need-L.rest}XP`}</div>
+    h+=`<div class="card hero2 sky ${T}" style="background:${SKY[T]}">${T==='night'?'<div class="stars">✦ ✧ ✦ ✧ ✦</div>':''}
+    <div class="bubble b2">${esc(line)}</div>
+    <div class="monwrap2" data-act="poke"><div class="rays"></div>${monOf(m,210,'mon'+(hopNext?' hop':''))}${visitorHTML()}</div>
+    <div class="row hinfo"><div class="monname">${esc(monName(m))}<span class="lv">Lv${L.lv}</span></div>
+    <div class="sp"><div class="bar g" style="margin:0 0 3px"><i style="width:${L.rest/L.need*100}%"></i></div>
+    <div class="small">${st<2?`進化まで あと${(st===0?5:12)-L.lv}Lv`:`次のLvまで ${L.need-L.rest}XP`}</div></div></div>
     <div class="hchips"><button class="hchip ${r?'ready':''}" data-act="${r?'hatch':'eggInfo'}">🥚 ${r?'かえる！':pct+'%'}</button>
-    ${S.exp?`<button class="hchip ${S.exp.prog>=S.exp.need?'ready':''}" data-act="goExp">🗺️ ${S.exp.prog>=S.exp.need?'帰還！':Math.floor(S.exp.prog/S.exp.need*100)+'%'}</button>`:S.mons.length>=2?'<button class="hchip" data-act="goExp">🗺️ 遠征</button>':''}</div></div></div>`;
+    ${S.exp?`<button class="hchip ${S.exp.prog>=S.exp.need?'ready':''}" data-act="goExp">🗺️ ${S.exp.prog>=S.exp.need?'帰還！':Math.floor(S.exp.prog/S.exp.need*100)+'%'}</button>`:S.mons.length>=2?'<button class="hchip" data-act="goExp">🗺️ 遠征</button>':''}<button class="hchip" data-act="goBox">📦 ${S.mons.length}匹</button></div></div>`;
   }else{
     h+=`<div class="card hero" style="background:${SKY.morning}"><div class="monwrap">${eggSVG(eggReady(),100)}</div>
     <div class="sp heroinfo"><div class="monname">ふしぎなたまご</div><p class="small" style="margin:6px 0 0">何か<b>1つ記録</b>すると生まれるよ！</p></div></div>`;
@@ -890,6 +930,9 @@ function calView(){
   h+=`<div class="card"><div class="row"><h2 class="sp" style="margin:0">📝 ${dt.getMonth()+1}月${dt.getDate()}日（${'日月火水木金土'[dt.getDay()]}）</h2>${v&&v.n?`<b style="color:var(--main)">${v.n}こ・${v.xp}XP</b>`:''}</div>`;
   if(!list.length)h+=`<div class="empty">${v&&v.n?'記録の詳細は古くて残っていません':'この日の記録はないよ'}</div>`;
   else h+='<ul class="log">'+list.map(e=>`<li><span>${e.cat?CATS[e.cat].icon:'✨'}</span><span>${esc(e.label)}</span><span class="xp">+${e.xp}</span><button data-act="delLog" data-id="${e.id}" aria-label="消す">✕</button></li>`).join('')+'</ul>';
+  h+=`</div><div class="card"><h2>📣 友だちにすすめる</h2>
+  <p class="small" style="margin:0 0 10px">シューモンを友だちにも。記録はそれぞれのスマホに別々に保存されるから、きみの記録が見られることはないよ。</p>
+  <div class="row"><button class="btn sm sp" data-act="share">シェアする</button><button class="btn sm ghost sp" data-act="shareQR">QRコードを見せる</button></div>`;
   h+=`</div><div class="card"><h2>💾 バックアップ</h2>
   <p class="small" style="margin:0 0 10px">記録はこの端末のブラウザに保存されます。機種変更やブラウザのデータ削除で消えるので、ときどき書き出しておくと安心。</p>
   <div class="row"><button class="btn sm ghost sp" data-act="export">書き出す（コピー）</button><button class="btn sm ghost sp" data-act="import">読み込む</button></div>
@@ -1071,7 +1114,7 @@ const DESTS=[
   {id:'star',ic:'🌌',name:'星の神殿',need:600,acc:1},
 ];
 const SOUV={forest:'🍄 森のきのこ',sea:'🐚 きれいな貝がら',snow:'❄️ 雪の結晶',star:'⭐ 星のかけら'};
-let dexTab='dress',expPick=null,expDest='forest';
+let dexTab='box',expPick=null,expDest='forest';
 function expKey(){return S.exp?S.exp.start+'_'+S.exp.mon:null}
 function expMon(){return S.exp?S.mons.find(m=>m.id===S.exp.mon):null}
 function expGo(){
@@ -1165,9 +1208,80 @@ async function weekImage(W){
 
 /* ========= なかまタブ ========= */
 function dexView(){
-  let h=header()+`<div class="seg">${[['exp','🗺️ 遠征'],['dress','👒 なかま'],['badge','🏅 実績'],['dex','📖 ずかん']].map(([k,n])=>`<button class="${dexTab===k?'on':''}" data-act="dexTab" data-k="${k}">${n}</button>`).join('')}</div>`;
-  return h+(dexTab==='exp'?expView():dexTab==='badge'?badgeView():dexTab==='dex'?zukanView():dressView());
+  let h=header()+`<div class="seg seg5">${[['box','📦','ボックス'],['dress','👒','きせかえ'],['exp','🗺️','遠征'],['badge','🏅','実績'],['dex','📖','ずかん']].map(([k,i,n])=>`<button class="${dexTab===k?'on':''}" data-act="dexTab" data-k="${k}"><span>${i}</span>${n}</button>`).join('')}</div>`;
+  return h+(dexTab==='exp'?expView():dexTab==='badge'?badgeView():dexTab==='dex'?zukanView():dexTab==='dress'?dressView():boxView());
 }
+
+/* ========= ボックス（仲間の管理） ========= */
+const WPS=[['meadow','草原','repeating-conic-gradient(#a6e3a0 0 25%,#c0eeb8 0 50%) 0 0/40px 40px'],['sky','空','linear-gradient(#8fd0ff,#dff2ff)'],['sakura','さくら','radial-gradient(#ffe0ee 22%,transparent 23%) 0 0/26px 26px,#ffbad9'],['sunset','夕焼け','linear-gradient(#ffd27a,#ff9e74)'],['night','夜空','radial-gradient(#fff 7%,transparent 8%) 0 0/34px 34px,radial-gradient(#ffffff66 5%,transparent 6%) 17px 17px/34px 34px,#2b2d6e'],['lemon','レモン','repeating-linear-gradient(45deg,#fff1a8 0 14px,#ffe680 14px 28px)']];
+const BOX_N=30;
+let boxSel=null,boxMove=false,dragJust=false,drag=null;
+function newBox(n){return{name:'ボックス'+n,wp:WPS[(n-1)%WPS.length][0],slots:Array(BOX_N).fill(null)}}
+function ensureBox(){
+  if(!S.box)S.box={cur:0,boxes:[newBox(1)]};
+  const ids=new Set(S.mons.map(m=>m.id));
+  S.box.boxes.forEach(b=>b.slots=b.slots.map(x=>ids.has(x)?x:null));
+  const placed=new Set(S.box.boxes.flatMap(b=>b.slots).filter(Boolean));
+  for(const m of S.mons)if(!placed.has(m.id))placeMon(m.id);
+  if(S.box.cur>=S.box.boxes.length)S.box.cur=0;
+}
+function placeMon(id){
+  for(const b of S.box.boxes){const i=b.slots.indexOf(null);if(i>=0){b.slots[i]=id;return}}
+  const b=newBox(S.box.boxes.length+1);b.slots[0]=id;S.box.boxes.push(b);
+}
+function findMon(id){for(let bi=0;bi<S.box.boxes.length;bi++){const i=S.box.boxes[bi].slots.indexOf(id);if(i>=0)return[bi,i]}return null}
+function moveMon(id,tb,ti){
+  const src=findMon(id);if(!src)return;const [sb,si]=src;if(sb===tb&&si===ti)return;
+  const other=S.box.boxes[tb].slots[ti];S.box.boxes[tb].slots[ti]=id;S.box.boxes[sb].slots[si]=other||null;save();
+}
+function boxView(){
+  ensureBox();
+  if(!S.mons.length)return`<div class="card"><h2>📦 ボックス</h2><div class="empty">まだ仲間がいないよ。ホームで何か記録してみよう</div></div>`;
+  const B=S.box.boxes[S.box.cur],wp=WPS.find(w=>w[0]===B.wp)||WPS[0];
+  let h=`<div class="card" style="padding:14px 10px">
+  <div class="boxh"><button class="bxa" data-act="bxPrev" aria-label="前のボックス">‹</button><button class="bxname" data-act="bxName">${esc(B.name)}<small>${B.slots.filter(Boolean).length}/${BOX_N}</small></button><button class="bxa" data-act="bxNext" aria-label="次のボックス">›</button></div>
+  ${boxMove?`<div class="movebar"><span class="sp">📦 移す先のマスをタップ（‹ › でボックスも変えられるよ）</span><button class="btn sm ghost" data-act="bxMoveCancel">やめる</button></div>`:''}
+  <div class="boxg" style="background:${wp[2]}">${B.slots.map((id,i)=>{const m=id&&S.mons.find(x=>x.id===id);
+    return`<div class="slot ${m&&m.id===boxSel?'sel':''}" data-act="bxSlot" data-i="${i}">${m?`<div class="bm" data-mid="${m.id}">${monOf(m,58)}${m.id===S.active?'<i class="pb">相棒</i>':''}${S.exp&&S.exp.mon===m.id?'<i class="eb">🗺️</i>':''}${m.shiny?'<i class="sb">✨</i>':''}</div>`:''}</div>`}).join('')}</div>
+  <div class="boxdots">${S.box.boxes.map((b,i)=>`<i class="${i===S.box.cur?'on':''}"></i>`).join('')}</div>
+  <div class="row" style="gap:6px;margin-top:8px"><button class="btn sm ghost sp" data-act="bxWp">🎨 背景</button><button class="btn sm ghost sp" data-act="bxSort">↕ 並べかえ</button><button class="btn sm ghost sp" data-act="bxAdd">＋ ボックス</button></div>
+  <p class="small" style="margin:8px 0 0">ドラッグで入れかえ（‹ › の上まで運ぶと隣のボックスへ）。タップで選ぶと、相棒にしたり名前を変えたりできるよ。</p></div>`;
+  const m=boxSel&&S.mons.find(x=>x.id===boxSel);
+  if(m){const L=lvInfo(m.xp),P=SPECIES[m.sp],away=S.exp&&S.exp.mon===m.id,st=stageOf(m);
+    h+=`<div class="card selcard"><div style="text-align:center">${monOf(m,170,'mon')}</div>
+    <div class="monname" style="text-align:center">${esc(monName(m))}${m.shiny?' <span class="shiny">✨</span>':''}<span class="lv">${P.legend?'伝説':'Lv'+L.lv}</span></div>
+    <div class="small" style="text-align:center">${P.legend?'':['こども','なかよし','最終進化'][st]+' ・ '}${m.born} 生まれ${away?' ・ 🗺️ 遠征中':''}</div>
+    <div class="small" style="margin-top:6px;color:var(--ink);text-align:center">${esc(P.desc)}</div>
+    <div class="row" style="margin-top:12px;gap:6px">${m.id===S.active?'<span class="btn sm ghost sp" style="text-align:center;opacity:.7">相棒だよ</span>':away?'<span class="btn sm ghost sp" style="text-align:center;opacity:.7">遠征中</span>':`<button class="btn sm sp" data-act="setActive" data-id="${m.id}">相棒にする</button>`}
+    <button class="btn sm ghost sp" data-act="bxMove">📦 移す</button><button class="btn sm ghost sp" data-act="rename" data-id="${m.id}">✏️ 名前</button></div></div>`}
+  return h;
+}
+function boxSort(kind){
+  const B=S.box.boxes[S.box.cur],ms=B.slots.filter(Boolean).map(id=>S.mons.find(m=>m.id===id)).filter(Boolean);
+  const keys=Object.keys(SPECIES);
+  const f={lv:(a,b)=>b.xp-a.xp,sp:(a,b)=>keys.indexOf(a.sp)-keys.indexOf(b.sp)||b.xp-a.xp,new:(a,b)=>b.id-a.id,old:(a,b)=>a.id-b.id}[kind];
+  ms.sort(f);B.slots=Array(BOX_N).fill(null);ms.forEach((m,i)=>B.slots[i]=m.id);save();render();toast('並べかえました');
+}
+// ドラッグで入れかえ
+document.addEventListener('pointerdown',e=>{const bm=e.target.closest('.bm');if(!bm||tab!=='dex'||dexTab!=='box')return;drag={id:+bm.dataset.mid,x:e.clientX,y:e.clientY,on:false,el:bm}});
+document.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  if(!drag.on){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;drag.on=true;
+    drag.ghost=document.createElement('div');drag.ghost.className='dragghost';drag.ghost.innerHTML=drag.el.querySelector('svg').outerHTML;document.body.appendChild(drag.ghost);drag.el.classList.add('lift');snd('pet')}
+  e.preventDefault();drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px';
+  document.querySelectorAll('.slot.over').forEach(s=>s.classList.remove('over'));
+  const t=document.elementFromPoint(e.clientX,e.clientY),sl=t&&t.closest('.slot');if(sl)sl.classList.add('over');
+  const ar=t&&t.closest('.bxa');
+  if(ar&&!drag.flip){drag.flip=true;const n=S.box.boxes.length;S.box.cur=(S.box.cur+(ar.dataset.act==='bxNext'?1:-1)+n)%n;render();setTimeout(()=>{if(drag)drag.flip=false},800)}
+},{passive:false});
+function endDrag(e,cancel){
+  if(!drag)return;const d=drag;drag=null;if(!d.on)return;
+  dragJust=true;setTimeout(()=>dragJust=false,80);d.ghost.remove();
+  if(!cancel){const t=document.elementFromPoint(e.clientX,e.clientY),sl=t&&t.closest('.slot');if(sl){moveMon(d.id,S.box.cur,+sl.dataset.i);snd('pop')}}
+  render();
+}
+document.addEventListener('pointerup',e=>endDrag(e,false));
+document.addEventListener('pointercancel',e=>endDrag(e,true));
 function expView(){
   const E=S.exp;
   if(E){const m=expMon(),d=DESTS.find(x=>x.id===E.dest),done=E.prog>=E.need,pct=Math.min(100,E.prog/E.need*100);
@@ -1210,15 +1324,7 @@ function dressView(){
   <div class="acc">${Object.entries(ACC).map(([k,v])=>S.items[k]?`<button class="accb ${am.acc===k?'on':''}" data-act="equip" data-k="${k}">${v.icon} ${v.name}</button>`:'<span class="accb no">🔒 ？？？</span>').join('')}</div>
   <p class="small" style="margin:10px 0 0">宝箱・連続記録・遠征のおみやげで手に入るよ。もう一度タップで外せる。</p>`;
   else h+=`<div class="empty">相棒が生まれたら、きせかえできるよ</div>`;
-  h+=`</div><div class="card"><h2>🐾 なかまたち（${S.mons.length}匹）</h2>`;
-  if(!S.mons.length)h+=`<div class="empty">まだいないよ。ホームで何か記録してみよう</div>`;
-  for(const m of S.mons){const L=lvInfo(m.xp),act=m.id===S.active,away=S.exp&&S.exp.mon===m.id;
-    h+=`<div class="mine ${act?'act':''}">${monOf(m,68)}
-    <div class="sp"><b>${esc(monName(m))}</b>${m.shiny?' <span class="shiny">✨</span>':''}<span class="lv">Lv${SPECIES[m.sp].legend?'★':L.lv}</span>
-    <div class="small">${away?'🗺️ 遠征中':m.born+' 生まれ'}</div></div>
-    ${act?'<span class="small"><b>相棒</b></span>':away?'':`<button class="btn sm ghost" data-act="setActive" data-id="${m.id}">相棒に</button>`}
-    <button class="small" data-act="rename" data-id="${m.id}" style="padding:4px">✏️</button></div>`}
-  return h+`<p class="small" style="margin:8px 0 0">経験値は「相棒」に入るよ。たまごは、最近よくやったジャンルの子が生まれやすい。たまに色ちがいも…？</p></div>`;
+  return h+`<p class="small" style="margin:10px 0 0">相棒の入れかえは 📦ボックス から。経験値は「相棒」に入るよ。</p></div>`;
 }
 
 /* ========= 開いた瞬間ボーナス・お客さん・ガチャ ========= */
@@ -1315,6 +1421,7 @@ function closeSheet(){sheetMode=null;$('#sheet').classList.remove('show')}
 
 /* ========= 操作 ========= */
 document.addEventListener('click',ev=>{
+  if(dragJust)return;
   const el=ev.target.closest('[data-act]');if(!el)return;
   const a=el.dataset.act,id=+el.dataset.id||el.dataset.id;
   if(a==='tab'){tab=el.dataset.tab;closeSheet();render();scrollTo(0,0)}
@@ -1331,6 +1438,25 @@ document.addEventListener('click',ev=>{
   else if(a==='addTask'){const n=$('#ntName').value.trim();if(!n)return toast('ミッション名を入れてね');const c=$('#ntCat').value;S.custom.push({id:'c'+(S.nextId++),cat:c,name:n,xp:+$('#ntXp').value,custom:true});curCat=c;save();renderSheet();toast('追加しました')}
   else if(a==='hatch')hatch();
   else if(a==='gacha')gachaView();
+  // ボックス
+  else if(a==='goBox'){tab='dex';dexTab='box';render();scrollTo(0,0)}
+  else if(a==='bxPrev'||a==='bxNext'){const n=S.box.boxes.length;S.box.cur=(S.box.cur+(a==='bxNext'?1:-1)+n)%n;save();render()}
+  else if(a==='bxSlot'){const i=+el.dataset.i,B=S.box.boxes[S.box.cur],id=B.slots[i];
+    if(boxMove&&boxSel){moveMon(boxSel,S.box.cur,i);boxMove=false;snd('pop');render();toast('移しました')}
+    else{boxSel=id&&boxSel!==id?id:null;if(id)snd('pet');render();if(boxSel)setTimeout(()=>{const c=$('.selcard');if(c)c.scrollIntoView({behavior:'smooth',block:'nearest'})},50)}}
+  else if(a==='bxMove'){boxMove=true;render();scrollTo({top:0,behavior:'smooth'})}
+  else if(a==='bxMoveCancel'){boxMove=false;render()}
+  else if(a==='bxName'){const B=S.box.boxes[S.box.cur];pendingYes=()=>{B.name=$('#askIn').value.trim().slice(0,12)||B.name;save();render()};
+    modal(`<h3>📦 ボックスの名前</h3><input id="askIn" maxlength="12" value="${esc(B.name)}"><div class="row" style="margin-top:14px"><button class="btn ghost sp" data-act="close">やめる</button><button class="btn sp" data-act="askYes">決定</button></div>`)}
+  else if(a==='bxWp'){modal(`<h3>🎨 かべがみ</h3><div class="wps">${WPS.map(([k,n,bg])=>`<button data-act="bxWpSet" data-k="${k}" style="background:${bg}"><span>${n}</span></button>`).join('')}</div><button class="btn ghost wide" data-act="close" style="margin-top:12px">とじる</button>`)}
+  else if(a==='bxWpSet'){S.box.boxes[S.box.cur].wp=el.dataset.k;save();closeModal();render()}
+  else if(a==='bxSort'){modal(`<h3>↕ このボックスを並べかえ</h3><div style="display:grid;gap:8px;margin-top:10px">${[['lv','レベルの高い順'],['sp','種類ごと'],['new','新しく仲間になった順'],['old','古い順']].map(([k,n])=>`<button class="btn ghost" data-act="bxSortSet" data-k="${k}">${n}</button>`).join('')}</div><button class="btn ghost wide" data-act="close" style="margin-top:12px">やめる</button>`)}
+  else if(a==='bxSortSet'){closeModal();boxSort(el.dataset.k)}
+  else if(a==='bxAdd'){if(S.box.boxes.length>=12)return toast('ボックスは12個までだよ');S.box.boxes.push(newBox(S.box.boxes.length+1));S.box.cur=S.box.boxes.length-1;save();render();toast('ボックスを増やしました')}
+  // シェア
+  else if(a==='share'){const d={title:'シューモン',text:'就活をモンスター育成ゲームにするアプリ「シューモン」、やってみて！',url:SHARE_URL};
+    if(navigator.share)navigator.share(d).catch(()=>{});else{(navigator.clipboard?navigator.clipboard.writeText(SHARE_URL):Promise.reject()).then(()=>toast('URLをコピーしました')).catch(()=>{})}}
+  else if(a==='shareQR'){modal(`<h3>📱 QRコード</h3><p style="margin:4px 0 8px">友だちのスマホのカメラで読み取ってもらってね</p><img src="qr.png" alt="シューモンのQRコード" style="width:240px;max-width:100%;border-radius:12px"><div class="small" style="margin-top:6px;word-break:break-all">${SHARE_URL}</div><button class="btn wide" data-act="close" style="margin-top:12px">とじる</button>`)}
   else if(a==='gachaSpin')gachaSpin();
   else if(a==='visitor'){ev.stopPropagation();visitorTap()}
   else if(a==='openBox')openBox();
